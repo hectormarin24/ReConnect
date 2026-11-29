@@ -1,3 +1,4 @@
+
 import argparse
 import json
 import sys
@@ -21,6 +22,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
+from contacts import ContactsWindow
 
 from popups.contact_detected import (
     ContactDetectedPopup,
@@ -439,9 +442,10 @@ class ReConnectWindow(QMainWindow):
         main_layout.addWidget(self.stack, 1)
 
         self.add_page("Admin", AdministrationPage())
+        self.add_page("Contacts", ContactsWindow(show_sidebar=False))
 
         for name in (
-            "Dashboard", "Contacts", "Cases", "Calendar",
+            "Dashboard", "Cases", "Calendar",
             "To-Do", "Notifications", "Settings",
         ):
             self.add_page(name, self.create_placeholder(name))

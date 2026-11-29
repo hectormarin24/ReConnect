@@ -62,8 +62,10 @@ SAMPLE_CONTACTS = [
 
 
 class ContactsWindow(QWidget):
-    def __init__(self):
+    def __init__(self, show_sidebar=True):
         super().__init__()
+
+        self.show_sidebar = show_sidebar
 
         self.setWindowTitle("Contacts | ReConnect")
         self.resize(1250, 700)
@@ -264,7 +266,11 @@ class ContactsWindow(QWidget):
 
         content_layout.addWidget(table_container, 1)
 
-        main_layout.addWidget(sidebar)
+        if self.show_sidebar:
+            main_layout.addWidget(sidebar)
+        else:
+            sidebar.hide()
+
         main_layout.addWidget(content, 1)
 
         # Start with All selected.
