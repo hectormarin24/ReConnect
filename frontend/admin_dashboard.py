@@ -3,8 +3,9 @@ import argparse
 import json
 import sys
 from functools import partial
+from pathlib import Path
 
-from PySide6.QtCore import QCoreApplication, Qt
+from PySide6.QtCore import QCoreApplication, QStandardPaths, Qt
 from PySide6.QtGui import QColor, QFont
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (
@@ -30,6 +31,7 @@ from popups.contact_detected import (
     ContactNotification,
     MinimizedContactNotification,
 )
+from calendar_page import CalendarPage, CalendarStore
 
 NOTIFICATION_SERVER_NAME = "reconnect-admin-dashboard"
 
@@ -87,6 +89,29 @@ QPushButton#navButton:pressed {
 
 QPushButton#navButton:focus {
     border: 1px solid #b7bee6;
+}
+
+QPushButton#calendarPrimary {
+    background-color: #20745f;
+    color: white;
+    border: 1px solid #195946;
+    border-radius: 3px;
+    padding: 8px 14px;
+    font-weight: 600;
+}
+
+QPushButton#calendarPrimary:hover {
+    background-color: #195e4e;
+}
+
+QLabel#calendarMonth {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+QTableWidget#calendarGrid {
+    gridline-color: #e8e8e8;
+    selection-background-color: #e6edf9;
 }
 
 QLabel#pageTitle {
@@ -448,7 +473,17 @@ class ReConnectWindow(QMainWindow):
             "Dashboard", "Cases", "Calendar",
             "To-Do", "Notifications", "Settings",
         ):
-            self.add_page(name, self.create_placeholder(name))
+            if name == "Calendar":
+                data_dir = Path(
+                    QStandardPaths.writableLocation(
+                        QStandardPaths.StandardLocation.AppDataLocation
+                    )
+                )
+                store = CalendarStore(data_dir / "calendar.sqlite3")
+                page = CalendarPage(store)
+            else:
+                page = self.create_placeholder(name)
+            self.add_page(name, page)
 
         self.notifications_enabled = True
         self.notification_overlay = None
@@ -794,6 +829,8 @@ if __name__ == "__main__":
         sys.exit(0)
 
     app = QApplication(sys.argv)
+    app.setOrganizationName("ReConnect")
+    app.setApplicationName("ReConnect")
     app.setStyle("Fusion")
     app.setStyleSheet(STYLESHEET)
 
