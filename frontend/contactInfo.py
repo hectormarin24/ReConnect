@@ -162,8 +162,8 @@ class ContactInfoWindow(QWidget):
         super().__init__()
 
         self.setWindowTitle("Contact Info | ReConnect")
-        self.resize(1250, 760)
-        self.setMinimumSize(1000, 650)
+        self.resize(1200, 720)
+        self.setMinimumSize(960, 600)
 
         self.nav_buttons = {}
         self.tab_buttons = {}
@@ -172,30 +172,12 @@ class ContactInfoWindow(QWidget):
         self.apply_styles()
 
     def build_ui(self):
-        root_layout = QVBoxLayout(self)
-        root_layout.setContentsMargins(26, 18, 30, 24)
-        root_layout.setSpacing(8)
+        main_layout = QHBoxLayout(self)
+        main_layout.setContentsMargins(0, 0, 0, 0)
+        main_layout.setSpacing(0)
 
-        page_label = QLabel("Contact Info")
-        page_label.setObjectName("pageLabel")
-        root_layout.addWidget(page_label)
-
-        workspace = QFrame()
-        workspace.setObjectName("workspace")
-        workspace_layout = QHBoxLayout(workspace)
-        workspace_layout.setContentsMargins(0, 0, 0, 0)
-        workspace_layout.setSpacing(0)
-
-        workspace_layout.addWidget(self.create_sidebar())
-        workspace_layout.addWidget(self.create_content(), 1)
-        root_layout.addWidget(workspace, 1)
-
-        self.status_label = QLabel(
-            "UI preview: backend connections are intentionally disabled."
-        )
-        self.status_label.setObjectName("statusLabel")
-        self.status_label.setWordWrap(True)
-        root_layout.addWidget(self.status_label)
+        main_layout.addWidget(self.create_sidebar())
+        main_layout.addWidget(self.create_content(), 1)
 
     def create_sidebar(self):
         sidebar = QFrame()
@@ -481,16 +463,8 @@ class ContactInfoWindow(QWidget):
         self.nav_buttons[item].setChecked(True)
         self.navigation_requested.emit(item)
 
-        if item == "Contacts":
-            message = "Contacts selected."
-        else:
-            message = f"{item} selected. Navigation is ready to be connected."
-
-        self.status_label.setText(message)
-
     def select_tab(self, index, name):
         self.pages.setCurrentIndex(index)
-        self.status_label.setText(f"Showing {name}.")
 
     def open_follow_up_dialog(self):
         dialog = FollowUpDialog(self)
@@ -500,9 +474,6 @@ class ContactInfoWindow(QWidget):
     def update_follow_up(self, date, note):
         self.outreach_date.setText(date.toString("MMMM d, yyyy"))
         self.outreach_note.setText(note or "Scheduled follow-up")
-        self.status_label.setText(
-            f"Follow-up scheduled for {date.toString('MMMM d, yyyy')}."
-        )
 
     def apply_styles(self):
         self.setStyleSheet("""
@@ -513,11 +484,6 @@ class ContactInfoWindow(QWidget):
 
             ContactInfoWindow {
                 background-color: #F7F7F7;
-            }
-
-            QLabel#pageLabel {
-                color: #9AA0A6;
-                font-size: 12px;
             }
 
             QFrame#sidebar {
@@ -660,11 +626,6 @@ class ContactInfoWindow(QWidget):
                 font-size: 14px;
             }
 
-            QLabel#statusLabel {
-                color: #64748B;
-                font-size: 11px;
-                min-height: 16px;
-            }
         """)
 
 
