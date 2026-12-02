@@ -32,6 +32,10 @@ Install dependencies:
 
 python -m pip install -r requirements.txt
 
+Run the desktop application:
+
+python main.py
+
 Run the backend:
 
 python -m uvicorn backend.main:app --reload

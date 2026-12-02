@@ -5,18 +5,16 @@ import sys
 from functools import partial
 from pathlib import Path
 
-from PySide6.QtCore import QCoreApplication, QStandardPaths, Qt
-from PySide6.QtGui import QColor, QFont
+from PySide6.QtCore import QCoreApplication, QStandardPaths, Qt, Signal
+from PySide6.QtGui import QColor
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (
     QApplication,
-    QButtonGroup,
     QFrame,
     QGraphicsBlurEffect,
     QGraphicsDropShadowEffect,
     QHBoxLayout,
     QLabel,
-    QMainWindow,
     QPushButton,
     QSizePolicy,
     QStackedWidget,
@@ -24,14 +22,30 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from contacts import ContactsWindow
-
-from popups.contact_detected import (
-    ContactDetectedPopup,
-    ContactNotification,
-    MinimizedContactNotification,
-)
-from calendar_page import CalendarPage, CalendarStore
+if __package__:
+    from .admin_sidebar import AdminSidebar
+    from .calendar_page import CalendarPage, CalendarStore
+    from .cases_dashboard import CaseStore, CasesPage
+    from .contacts import ContactsWindow
+    from .popups.contact_detected import (
+        ContactDetectedPopup,
+        ContactNotification,
+        MinimizedContactNotification,
+    )
+    from .settings import SettingsWidget
+    from .todo_list import TodoListWidget
+else:
+    from admin_sidebar import AdminSidebar
+    from calendar_page import CalendarPage, CalendarStore
+    from cases_dashboard import CaseStore, CasesPage
+    from contacts import ContactsWindow
+    from popups.contact_detected import (
+        ContactDetectedPopup,
+        ContactNotification,
+        MinimizedContactNotification,
+    )
+    from settings import SettingsWidget
+    from todo_list import TodoListWidget
 
 NOTIFICATION_SERVER_NAME = "reconnect-admin-dashboard"
 
@@ -435,21 +449,20 @@ class AdministrationPage(QWidget):
         self.refresh_rows()
 
 
-class ReConnectWindow(QMainWindow):
+class AdminDashboardWidget(QWidget):
+    sign_out_requested = Signal()
+
     def __init__(self):
         super().__init__()
         self.setWindowTitle("ReConnect — Administration")
-        self.resize(1208, 680)
         self.setMinimumSize(900, 560)
+        self.setStyleSheet(STYLESHEET)
 
-        central_widget = QWidget()
-        self.setCentralWidget(central_widget)
-
-        root_layout = QVBoxLayout(central_widget)
+        root_layout = QVBoxLayout(self)
         root_layout.setContentsMargins(0, 0, 0, 0)
         root_layout.setSpacing(0)
 
-        self.app_content = QWidget(central_widget)
+        self.app_content = QWidget(self)
         root_layout.addWidget(self.app_content)
         self.content_blur_effect = QGraphicsBlurEffect(self.app_content)
         self.content_blur_effect.setBlurRadius(5)
@@ -463,24 +476,34 @@ class ReConnectWindow(QMainWindow):
         self.stack = QStackedWidget()
         self.pages = {}
 
-        main_layout.addWidget(self.create_sidebar())
+        self.sidebar = AdminSidebar()
+        self.sidebar.page_requested.connect(self.show_page)
+        main_layout.addWidget(self.sidebar)
         main_layout.addWidget(self.stack, 1)
 
         self.add_page("Admin", AdministrationPage())
         self.add_page("Contacts", ContactsWindow(show_sidebar=False))
 
+        data_dir = Path(
+            QStandardPaths.writableLocation(
+                QStandardPaths.StandardLocation.AppDataLocation
+            )
+        )
         for name in (
             "Dashboard", "Cases", "Calendar",
             "To-Do", "Notifications", "Settings",
         ):
             if name == "Calendar":
-                data_dir = Path(
-                    QStandardPaths.writableLocation(
-                        QStandardPaths.StandardLocation.AppDataLocation
-                    )
-                )
                 store = CalendarStore(data_dir / "calendar.sqlite3")
                 page = CalendarPage(store)
+            elif name == "Cases":
+                store = CaseStore(data_dir / "cases.sqlite3")
+                page = CasesPage(store)
+            elif name == "To-Do":
+                page = TodoListWidget()
+            elif name == "Settings":
+                page = SettingsWidget()
+                page.sign_out_requested.connect(self.sign_out_requested.emit)
             else:
                 page = self.create_placeholder(name)
             self.add_page(name, page)
@@ -488,7 +511,7 @@ class ReConnectWindow(QMainWindow):
         self.notifications_enabled = True
         self.notification_overlay = None
         self.minimized_notifications = []
-        self.minimized_stack = QWidget(central_widget)
+        self.minimized_stack = QWidget(self)
         self.minimized_stack.setFixedWidth(240)
         self.minimized_stack_layout = QVBoxLayout(self.minimized_stack)
         self.minimized_stack_layout.setContentsMargins(0, 0, 0, 0)
@@ -544,85 +567,11 @@ class ReConnectWindow(QMainWindow):
         socket.flush()
         self.show_contact_notification(notification)
 
-    def create_sidebar(self):
-        sidebar = QFrame()
-        self.sidebar = sidebar
-        sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(220)
-
-        layout = QVBoxLayout(sidebar)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(0)
-
-        brand_header = QFrame()
-        brand_header.setObjectName("brandHeader")
-        brand_header.setSizePolicy(
-            QSizePolicy.Policy.Expanding,
-            QSizePolicy.Policy.Fixed,
-        )
-        brand_layout = QVBoxLayout(brand_header)
-        brand_layout.setContentsMargins(12, 8, 12, 8)
-        self.brand = create_label("ReConnect", "brand")
-        self.brand.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        brand_layout.addWidget(self.brand)
-        layout.addWidget(brand_header)
-        layout.addSpacing(10)
-
-        nav_container = QWidget()
-        nav_container.setObjectName("navContainer")
-        self.nav_layout = QVBoxLayout(nav_container)
-        self.nav_layout.setContentsMargins(16, 0, 16, 0)
-        self.nav_layout.setSpacing(0)
-        layout.addWidget(nav_container, 1)
-
-        self.nav_group = QButtonGroup(self)
-        self.nav_group.setExclusive(True)
-        self.nav_buttons = []
-
-        for name in (
-            "Dashboard", "Contacts", "Cases", "Calendar",
-            "To-Do", "Notifications", "Admin", "Settings",
-        ):
-            button = QPushButton(name)
-            button.setObjectName("navButton")
-            button.setCheckable(True)
-            button.setChecked(name == "Admin")
-            button.setSizePolicy(
-                QSizePolicy.Policy.Expanding,
-                QSizePolicy.Policy.Expanding,
-            )
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
-            button.clicked.connect(
-                lambda checked=False, page=name: self.show_page(page)
-            )
-
-            self.nav_group.addButton(button)
-            self.nav_buttons.append(button)
-            self.nav_layout.addWidget(button, 1)
-
-        return sidebar
-
     def resizeEvent(self, event):
-        sidebar_width = max(200, min(300, round(self.width() * 0.2)))
-        self.sidebar.setFixedWidth(sidebar_width)
-
-        side_margin = max(10, min(18, round(sidebar_width * 0.075)))
-        self.nav_layout.setContentsMargins(side_margin, 0, side_margin, 0)
-        self.sidebar.layout().setSpacing(max(6, round(sidebar_width * 0.05)))
-
-        brand_font = QFont(self.brand.font())
-        brand_font.setPixelSize(max(22, min(34, round(sidebar_width * 0.14))))
-        self.brand.setFont(brand_font)
-
-        self.sidebar.layout().activate()
-        nav_font = QFont(self.nav_buttons[0].font())
-        nav_font.setPixelSize(max(18, min(32, round(sidebar_width * 0.1))))
-        for button in self.nav_buttons:
-            button.setFont(nav_font)
-
+        self.sidebar.resize_for_window(self.width())
         super().resizeEvent(event)
         if self.notification_overlay is not None:
-            self.notification_overlay.setGeometry(self.centralWidget().rect())
+            self.notification_overlay.setGeometry(self.rect())
         self.position_minimized_stack()
 
     def create_placeholder(self, name):
@@ -642,8 +591,7 @@ class ReConnectWindow(QMainWindow):
 
     def show_page(self, name):
         self.stack.setCurrentWidget(self.pages[name])
-        title = "Administration" if name == "Admin" else name
-        self.setWindowTitle(f"ReConnect — {title}")
+        self.sidebar.set_current_page(name)
 
     def show_contact_notification(
         self,
@@ -659,8 +607,8 @@ class ReConnectWindow(QMainWindow):
         self.display_contact_notification(notification)
 
     def display_contact_notification(self, notification):
-        popup = ContactDetectedPopup(notification, self.centralWidget())
-        popup.setGeometry(self.centralWidget().rect())
+        popup = ContactDetectedPopup(notification, self)
+        popup.setGeometry(self.rect())
         popup.contact_requested.connect(self.open_contact)
         popup.do_not_disturb_requested.connect(self.disable_notifications)
         popup.dismissed.connect(
@@ -731,7 +679,7 @@ class ReConnectWindow(QMainWindow):
     def position_minimized_stack(self):
         if not hasattr(self, "minimized_stack"):
             return
-        central = self.centralWidget()
+        central = self
         margins = self.minimized_stack_layout.contentsMargins()
         height = (
             margins.top()
@@ -834,7 +782,8 @@ if __name__ == "__main__":
     app.setStyle("Fusion")
     app.setStyleSheet(STYLESHEET)
 
-    window = ReConnectWindow()
+    window = AdminDashboardWidget()
+    window.resize(1208, 680)
     try:
         window.start_notification_server()
     except RuntimeError as error:

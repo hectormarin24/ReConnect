@@ -7,7 +7,7 @@ closing the application resets the sample data.
 
 import sys
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -234,35 +234,19 @@ class AddTaskDialog(QDialog):
         }
 
 
-class TodoListWindow(QWidget):
+class TodoListWidget(QWidget):
     """Interactive, UI-only implementation of the Figma To-Do screens."""
-
-    navigation_requested = Signal(str)
-
-    NAVIGATION_ITEMS = [
-        "Dashboard",
-        "Contacts",
-        "Cases",
-        "Calendar",
-        "To-Do",
-        "Notifications",
-        "Admin",
-        "Settings",
-    ]
 
     FILTERS = ["Today", "Upcoming", "Completed"]
 
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("My To-Do List | ReConnect")
-        self.resize(1250, 720)
-        self.setMinimumSize(1000, 620)
+        self.setObjectName("todoListPage")
 
         self.tasks = [task.copy() for task in SAMPLE_TASKS]
         self.next_task_id = max(task["id"] for task in self.tasks) + 1
         self.selected_filter = None
-        self.nav_buttons = {}
         self.filter_buttons = {}
 
         self.build_ui()
@@ -274,46 +258,7 @@ class TodoListWindow(QWidget):
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
-        main_layout.addWidget(self.create_sidebar())
         main_layout.addWidget(self.create_content(), 1)
-
-    def create_sidebar(self):
-        sidebar = QFrame()
-        sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(230)
-
-        sidebar_layout = QVBoxLayout(sidebar)
-        sidebar_layout.setContentsMargins(0, 0, 0, 24)
-        sidebar_layout.setSpacing(0)
-
-        brand = QFrame()
-        brand.setObjectName("brand")
-        brand.setFixedHeight(78)
-
-        brand_layout = QVBoxLayout(brand)
-        brand_layout.setContentsMargins(30, 0, 20, 0)
-
-        logo = QLabel("ReConnect")
-        logo.setObjectName("logo")
-        brand_layout.addWidget(logo, alignment=Qt.AlignmentFlag.AlignVCenter)
-
-        sidebar_layout.addWidget(brand)
-        sidebar_layout.addSpacing(12)
-
-        for item in self.NAVIGATION_ITEMS:
-            button = QPushButton(item)
-            button.setObjectName("navButton")
-            button.setCheckable(True)
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
-            button.clicked.connect(
-                lambda checked=False, name=item: self.select_navigation(name)
-            )
-            self.nav_buttons[item] = button
-            sidebar_layout.addWidget(button)
-
-        self.nav_buttons["To-Do"].setChecked(True)
-        sidebar_layout.addStretch()
-        return sidebar
 
     def create_content(self):
         content = QFrame()
@@ -391,12 +336,6 @@ class TodoListWindow(QWidget):
         self.task_scroll.setWidget(self.task_container)
         layout.addWidget(self.task_scroll, 1)
         return content
-
-    def select_navigation(self, item):
-        for name, button in self.nav_buttons.items():
-            button.setChecked(name == item)
-
-        self.navigation_requested.emit(item)
 
     def select_filter(self, filter_name):
         # Clicking the selected filter again returns to the blank Figma state.
@@ -516,45 +455,8 @@ class TodoListWindow(QWidget):
                 font-family: Arial;
             }
 
-            TodoListWindow {
+            QWidget#todoListPage {
                 background-color: #FFFFFF;
-            }
-
-            QFrame#sidebar {
-                background-color: #3F4F87;
-            }
-
-            QFrame#brand {
-                background-color: #111B55;
-                border-bottom-left-radius: 12px;
-                border-bottom-right-radius: 12px;
-            }
-
-            QLabel#logo {
-                color: #FFFFFF;
-                font-size: 28px;
-                font-weight: bold;
-            }
-
-            QPushButton#navButton {
-                background-color: transparent;
-                color: #FFFFFF;
-                border: none;
-                border-radius: 6px;
-                min-height: 47px;
-                margin: 2px 12px;
-                padding-left: 18px;
-                text-align: left;
-                font-size: 17px;
-            }
-
-            QPushButton#navButton:hover {
-                background-color: #50629A;
-            }
-
-            QPushButton#navButton:checked {
-                background-color: #5E73AB;
-                border-bottom: 4px solid #27386C;
             }
 
             QFrame#content,
@@ -686,6 +588,7 @@ class TodoListWindow(QWidget):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    window = TodoListWindow()
+    window = TodoListWidget()
+    window.resize(1250, 720)
     window.show()
     sys.exit(app.exec())

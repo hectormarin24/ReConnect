@@ -1,10 +1,8 @@
 
-import sys
 import httpx
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QApplication,
     QWidget,
     QFrame,
     QLabel,
@@ -16,14 +14,13 @@ from PySide6.QtWidgets import (
 )
 
 
-class CreateAccountWindow(QWidget):
+class CreateAccountWidget(QWidget):
+    sign_in_requested = Signal()
+
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("Create Account | ReConnect")
         self.setObjectName("createAccountWindow")
-        self.resize(1920, 1080)
-        self.setMinimumSize(1050, 700)
 
         # Main layout: branding on the left, account creation on the right.
         main_layout = QHBoxLayout(self)
@@ -246,7 +243,7 @@ class CreateAccountWindow(QWidget):
             )
 
     def sign_in(self):
-        self.status.setText("Sign-in navigation is not connected yet.")
+        self.sign_in_requested.emit()
 
     def apply_styles(self):
         self.setStyleSheet("""
@@ -365,10 +362,3 @@ class CreateAccountWindow(QWidget):
                 color: #555555;
             }
         """)
-
-
-if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    window = CreateAccountWindow()
-    window.show()
-    sys.exit(app.exec())

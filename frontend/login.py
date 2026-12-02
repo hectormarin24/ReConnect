@@ -1,9 +1,11 @@
-import sys
+#=========================
+import hmac
+import os
+#=========================
 import httpx
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QApplication,
     QWidget,
     QFrame,
     QLabel,
@@ -15,14 +17,14 @@ from PySide6.QtWidgets import (
 )
 
 
-class LoginWindow(QWidget):
+class LoginWidget(QWidget):
+    create_account_requested = Signal()
+    login_succeeded = Signal()
+
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("ReConnect")
         self.setObjectName("loginWindow")
-        self.resize(1920, 1080)
-        self.setMinimumSize(1050, 700)
 
         # Main layout: branding on the left, login on the right.
         main_layout = QHBoxLayout(self)
@@ -169,6 +171,10 @@ class LoginWindow(QWidget):
         email = self.email_input.text().strip()
         password = self.password_input.text()
 
+      #================================================================ 
+        if self._try_local_login_bypass(password):
+            return
+#================================================================
         if not email or not password:
             self.status.setText(
                 "Please enter your email and password."
@@ -189,6 +195,7 @@ class LoginWindow(QWidget):
                 self.status.setText(
                     "Login successful."
                 )
+                self.login_succeeded.emit()
             elif response.status_code == 401:
                 self.status.setText(
                     "Invalid email or password."
@@ -203,11 +210,26 @@ class LoginWindow(QWidget):
                 "Unable to connect to the backend."
             )
 
+    # ============================================================================
+    # Temporary development-only bypass. Remove segments quoted in this before release.
+    def _try_local_login_bypass(self, password):
+        if os.environ.get("RECONNECT_ENV") != "development":
+            return False
+
+        bypass_code = os.environ.get("RECONNECT_LOCAL_LOGIN_BYPASS_CODE")
+        if not bypass_code or not hmac.compare_digest(password, bypass_code):
+            return False
+
+        self.status.setText("Local development access granted.")
+        self.login_succeeded.emit()
+        return True
+    # ============================================================================
+
     def forgot_password(self):
         self.status.setText("Password reset is not connected yet.")
 
     def create_account(self):
-        self.status.setText("Account creation is not connected yet.")
+        self.create_account_requested.emit()
 
     def apply_styles(self):
         self.setStyleSheet("""
@@ -327,10 +349,3 @@ class LoginWindow(QWidget):
                 color: #555555;
             }
         """)
-
-
-if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    window = LoginWindow()
-    window.show()
-    sys.exit(app.exec())

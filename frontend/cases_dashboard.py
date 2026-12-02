@@ -7,15 +7,14 @@ from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QButtonGroup, QComboBox, QDateEdit,
     QDialog, QDialogButtonBox, QFormLayout, QFrame, QGraphicsDropShadowEffect,
-    QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMainWindow, QMessageBox,
-    QPushButton, QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout,
-    QWidget,
+    QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox, QPushButton,
+    QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
 
 STYLE = """
 QWidget { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; color: #202020; }
-QMainWindow, QDialog { background: #f8f8f8; }
+QWidget#casesPage, QDialog { background: #f8f8f8; }
 QFrame#sidebar { background: #3c467d; }
 QLabel#brand {
     background: #101746; color: white; font-size: 27px; font-weight: 700;
@@ -181,57 +180,19 @@ def add_shadow(widget):
     widget.setGraphicsEffect(shadow)
 
 
-class ReConnectWindow(QMainWindow):
+class CasesPage(QWidget):
     def __init__(self, store):
         super().__init__()
         self.store = store
         self.current_filter = None
-        self.setWindowTitle("ReConnect — Cases")
-        self.resize(1010, 570)
-        self.setMinimumSize(960, 570)
-        root = QWidget()
-        self.setCentralWidget(root)
-        shell = QHBoxLayout(root)
-        shell.setContentsMargins(0, 0, 0, 0)
-        shell.setSpacing(0)
-        self.stack = QStackedWidget()
-        self.nav_group = QButtonGroup(self)
-        self.nav_group.setExclusive(True)
+        self.setObjectName("casesPage")
+        self.setMinimumSize(680, 500)
+        self.setStyleSheet(STYLE)
 
-        sidebar = QFrame()
-        sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(186)
-        nav_layout = QVBoxLayout(sidebar)
-        nav_layout.setContentsMargins(8, 0, 20, 20)
-        nav_layout.setSpacing(5)
-        brand = QLabel("ReConnect")
-        brand.setObjectName("brand")
-        brand.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        brand.setFixedHeight(74)
-        # Full-width logo above the inset navigation buttons.
-        nav_layout.setContentsMargins(0, 0, 0, 20)
-        nav_layout.addWidget(brand)
-        for name in ["Dashboard", "Contacts", "Cases", "Calendar", "To-Do", "Notifications", "Admin", "Settings"]:
-            button = QPushButton(name)
-            button.setObjectName("nav")
-            button.setCheckable(True)
-            button.setFixedHeight(41)
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
-            self.nav_group.addButton(button)
-            row = QHBoxLayout()
-            row.setContentsMargins(8, 0, 20, 0)
-            row.addWidget(button)
-            nav_layout.addLayout(row)
-            page = self.build_cases_page() if name == "Cases" else self.build_placeholder(name)
-            index = self.stack.addWidget(page)
-            button.clicked.connect(lambda checked=False, i=index, title=name: self.navigate(i, title))
-            if name == "Cases":
-                button.setChecked(True)
-                cases_index = index
-        nav_layout.addStretch()
-        shell.addWidget(sidebar)
-        shell.addWidget(self.stack, 1)
-        self.stack.setCurrentIndex(cases_index)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.build_cases_page())
+
         self.refresh_cases()
 
     def build_cases_page(self):
@@ -300,23 +261,6 @@ class ReConnectWindow(QMainWindow):
         layout.addWidget(self.new_button, 0, Qt.AlignmentFlag.AlignRight)
         return page
 
-    def build_placeholder(self, name):
-        page = QWidget()
-        layout = QVBoxLayout(page)
-        layout.setContentsMargins(26, 28, 26, 28)
-        title = QLabel(name)
-        title.setObjectName("title")
-        layout.addWidget(title)
-        hint = QLabel(f"The {name} page is ready for your content.")
-        hint.setObjectName("hint")
-        layout.addWidget(hint)
-        layout.addStretch()
-        return page
-
-    def navigate(self, index, title):
-        self.stack.setCurrentIndex(index)
-        self.setWindowTitle(f"ReConnect — {title}")
-
     def filter_cases(self, status):
         self.current_filter = status
         self.refresh_cases()
@@ -377,7 +321,8 @@ def main():
     except (OSError, sqlite3.Error) as error:
         QMessageBox.critical(None, "Could not open cases", str(error))
         return 1
-    window = ReConnectWindow(store)
+    window = CasesPage(store)
+    window.resize(1010, 570)
     window.show()
     try:
         return app.exec()
