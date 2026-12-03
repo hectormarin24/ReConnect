@@ -28,13 +28,14 @@ class MainWindow(QMainWindow):
         self.login_widget.create_account_requested.connect(
             self.show_create_account
         )
-        self.login_widget.login_succeeded.connect(self.show_admin_dashboard)
+        self.login_widget.login_succeeded.connect(self.show_dashboard)
         self.admin_dashboard.sign_out_requested.connect(self.show_login)
         self.create_account_widget.sign_in_requested.connect(
             self.show_login
         )
 
-    def show_admin_dashboard(self):
+    def show_dashboard(self):
+        self.admin_dashboard.show_page("Dashboard")
         self.pages.setCurrentWidget(self.admin_dashboard)
 
     def show_login(self):

@@ -287,6 +287,7 @@ class SettingsWidget(QWidget):
                 font-family: "Segoe UI";
                 font-size: 14px;
                 color: #111111;
+                background-color: transparent;
             }
 
             QFrame#content {

@@ -1,7 +1,6 @@
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QMainWindow,
     QWidget,
     QFrame,
     QLabel,
@@ -12,17 +11,20 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
 )
 
-from data.sample_messages import SAMPLE_MESSAGES
-from ui.message_card import MessageCard
+if __package__ and "." in __package__:
+    from ..data.sample_messages import SAMPLE_MESSAGES
+    from .message_card import MessageCard
+else:
+    from data.sample_messages import SAMPLE_MESSAGES
+    from ui.message_card import MessageCard
 
 
-class NotificationInbox(QMainWindow):
+class NotificationInboxWidget(QWidget):
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("Notification Inbox")
-        self.resize(1100, 700)
-        self.setMinimumSize(850, 550)
+        self.setObjectName("notificationInbox")
+        self.setMinimumSize(600, 400)
 
         # Load the sample message data.
         self.messages = [
@@ -33,7 +35,7 @@ class NotificationInbox(QMainWindow):
         self.nav_buttons = {}
 
         self.setStyleSheet("""
-            QMainWindow {
+            QWidget#notificationInbox {
                 background-color: #FFFFFF;
             }
 
@@ -46,6 +48,7 @@ class NotificationInbox(QMainWindow):
                 color: #111111;
                 font-size: 20px;
                 font-weight: bold;
+                background-color: transparent;
             }
 
             QPushButton#navButton {
@@ -144,10 +147,7 @@ class NotificationInbox(QMainWindow):
 
     # Build the main interface.
     def create_ui(self):
-        root = QWidget()
-        self.setCentralWidget(root)
-
-        root_layout = QHBoxLayout(root)
+        root_layout = QHBoxLayout(self)
         root_layout.setContentsMargins(0, 0, 0, 0)
         root_layout.setSpacing(0)
 
@@ -298,3 +298,6 @@ class NotificationInbox(QMainWindow):
             self.message_layout.addWidget(card)
 
         self.message_layout.addStretch()
+
+
+NotificationInbox = NotificationInboxWidget

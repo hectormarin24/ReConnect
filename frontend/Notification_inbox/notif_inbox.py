@@ -1,0 +1,23 @@
+
+import sys
+
+from PySide6.QtWidgets import QApplication
+
+if __package__:
+    from .ui.main_window import NotificationInboxWidget
+else:
+    from ui.main_window import NotificationInboxWidget
+
+
+def main():
+    app = QApplication(sys.argv)
+
+    window = NotificationInboxWidget()
+    window.resize(1100, 700)
+    window.show()
+
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()

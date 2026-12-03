@@ -362,6 +362,7 @@ class ContactsWindow(QWidget):
             QWidget {
                 font-family: Arial;
                 color: #111111;
+                background-color: transparent;
             }
 
             QFrame#sidebar {

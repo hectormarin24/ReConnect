@@ -225,6 +225,7 @@ class DashboardPage(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.setStyleSheet(STYLESHEET)
 
         self.outreach = list(OUTREACH)
         self.meetings = list(MEETINGS)

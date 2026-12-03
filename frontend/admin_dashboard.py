@@ -27,6 +27,7 @@ if __package__:
     from .calendar_page import CalendarPage, CalendarStore
     from .cases_dashboard import CaseStore, CasesPage
     from .contacts import ContactsWindow
+    from .Notification_inbox.ui.main_window import NotificationInboxWidget
     from .popups.contact_detected import (
         ContactDetectedPopup,
         ContactNotification,
@@ -34,11 +35,13 @@ if __package__:
     )
     from .settings import SettingsWidget
     from .todo_list import TodoListWidget
+    from .user_dashboard import DashboardPage
 else:
     from admin_sidebar import AdminSidebar
     from calendar_page import CalendarPage, CalendarStore
     from cases_dashboard import CaseStore, CasesPage
     from contacts import ContactsWindow
+    from Notification_inbox.ui.main_window import NotificationInboxWidget
     from popups.contact_detected import (
         ContactDetectedPopup,
         ContactNotification,
@@ -46,6 +49,7 @@ else:
     )
     from settings import SettingsWidget
     from todo_list import TodoListWidget
+    from user_dashboard import DashboardPage
 
 NOTIFICATION_SERVER_NAME = "reconnect-admin-dashboard"
 
@@ -86,15 +90,17 @@ QPushButton#navButton {
     border-radius: 6px;
     padding: 0;
     text-align: left;
-    padding-left: 18px;
+    padding-left: 10px;
 }
 
 QPushButton#navButton:hover {
     background-color: #4a558f;
+    border-bottom: 2px solid #34447d;
 }
 
 QPushButton#navButton:checked {
     background-color: #6074b0;
+    border-bottom: 3px solid #34447d;
 }
 
 QPushButton#navButton:pressed {
@@ -501,9 +507,14 @@ class AdminDashboardWidget(QWidget):
                 page = CasesPage(store)
             elif name == "To-Do":
                 page = TodoListWidget()
+            elif name == "Notifications":
+                page = NotificationInboxWidget()
             elif name == "Settings":
                 page = SettingsWidget()
                 page.sign_out_requested.connect(self.sign_out_requested.emit)
+            elif name == "Dashboard":
+                page = DashboardPage()
+                page.open_contact_requested.connect(self.open_contact)
             else:
                 page = self.create_placeholder(name)
             self.add_page(name, page)
