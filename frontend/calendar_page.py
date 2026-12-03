@@ -26,54 +26,14 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-CALENDAR_STYLE = """
-QLabel#calendarTitle {
-    font-size: 26px;
-    font-weight: 700;
-}
-QPushButton#calendarPrimary {
-    background-color: #20745f;
-    color: white;
-    border: 1px solid #195946;
-    border-radius: 3px;
-    padding: 8px 14px;
-    font-weight: 600;
-}
-QPushButton#calendarPrimary:hover { background-color: #195e4e; }
-QLabel#calendarMonth {
-    font-size: 19px;
-    font-weight: 600;
-}
-QTableWidget#calendarGrid {
-    gridline-color: #e8e8e8;
-    selection-background-color: #e6edf9;
-}
-"""
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
 
-EVENT_DIALOG_STYLE = """
-QDialog#eventDialog {
-    background: white;
-    border: 1px solid #888;
-}
-QLineEdit, QDateEdit, QComboBox, QTextEdit {
-    background: white;
-    border: 1px solid #aaa;
-    border-radius: 4px;
-    padding: 5px;
-}
-QPushButton {
-    padding: 6px 12px;
-    border: 1px solid #aaa;
-    background: white;
-}
-QPushButton#calendarPrimary {
-    color: white;
-    background: #20745f;
-    border: 1px solid #195946;
-    font-weight: 600;
-}
-QPushButton#calendarPrimary:hover { background: #195e4e; }
-"""
+CALENDAR_STYLE = load_stylesheet("pages/calendar_page.qss")
+
+EVENT_DIALOG_STYLE = load_stylesheet("dialogs/calendar_event.qss")
 
 
 class EventTitleBar(QFrame):
@@ -84,7 +44,9 @@ class EventTitleBar(QFrame):
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 8)
         title_label = QLabel(title)
-        title_label.setStyleSheet("font-size: 16px; font-weight: 700;")
+        title_label.setStyleSheet(
+            load_stylesheet("components/calendar_event_title_bar.qss")
+        )
         layout.addWidget(title_label)
         layout.addStretch()
 
@@ -587,15 +549,9 @@ class CalendarDayCell(QWidget):
         if len(events) > 3:
             more = QLabel(f"+{len(events) - 3} more")
             more.setObjectName("eventPill")
-            more.setStyleSheet("""
-                QLabel#eventPill {
-                    background-color: #e8f1ee;
-                    color: #205c4e;
-                    border-radius: 5px;
-                    padding: 3px 5px;
-                    font-size: 11px;
-                }
-            """)
+            more.setStyleSheet(
+                load_stylesheet("components/calendar_event_pill.qss")
+            )
             more.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
             layout.addWidget(more)
 
@@ -627,15 +583,9 @@ class EventPill(QLabel):
         self.setMaximumHeight(34)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setToolTip("View event details")
-        self.setStyleSheet("""
-            QLabel#eventPill {
-                background-color: #e8f1ee;
-                color: #205c4e;
-                border-radius: 5px;
-                padding: 3px 5px;
-                font-size: 11px;
-            }
-        """)
+        self.setStyleSheet(
+            load_stylesheet("components/calendar_event_pill.qss")
+        )
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:

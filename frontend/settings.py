@@ -15,6 +15,11 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QColor
 
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
+
 
 class SettingsWidget(QWidget):
     sign_out_requested = Signal()
@@ -282,118 +287,7 @@ class SettingsWidget(QWidget):
     # Application styling
     # ----------------------------------
     def apply_styles(self):
-        self.setStyleSheet("""
-            QWidget {
-                font-family: "Segoe UI";
-                font-size: 14px;
-                color: #111111;
-                background-color: transparent;
-            }
-
-            QFrame#content {
-                background-color: #E5EAED;
-            }
-
-            QLabel#heading {
-                font-size: 32px;
-                font-weight: bold;
-            }
-
-            QLabel#sectionHeading {
-                font-size: 21px;
-                font-weight: bold;
-            }
-
-            QFrame#settingsCard {
-                background-color: #FFFFFF;
-                border: 2px solid #D6D6D6;
-                border-radius: 12px;
-            }
-
-            QLabel#profileName {
-                font-size: 20px;
-                font-weight: bold;
-            }
-
-            QLabel#profileDetails {
-                font-size: 13px;
-                color: #444444;
-            }
-
-            QLabel#serviceName {
-                font-size: 15px;
-                font-weight: bold;
-            }
-
-            QComboBox#intervalDropdown {
-                background-color: white;
-                border: 2px solid #D6D6D6;
-                border-radius: 6px;
-                padding-left: 15px;
-                padding-right: 10px;
-            }
-
-            QComboBox QAbstractItemView {
-                background-color: white;
-                color: #111111;
-                selection-background-color: #56679B;
-                selection-color: white;
-            }
-
-            QPushButton#connectedButton {
-                background-color: transparent;
-                color: #146B3A;
-                font-weight: bold;
-                border: none;
-                padding: 8px;
-            }
-
-            QPushButton#connectButton {
-                background-color: transparent;
-                color: #444BD8;
-                font-weight: bold;
-                border: none;
-                padding: 8px;
-            }
-
-            QPushButton#connectButton:hover {
-                background-color: #EDF0FF;
-                border-radius: 6px;
-            }
-
-            QPushButton#connectedButton:hover {
-                background-color: #E7F4EB;
-                border-radius: 6px;
-            }
-
-            QPushButton#saveButton {
-                background-color: #17663C;
-                color: white;
-                font-weight: bold;
-                border: none;
-                border-radius: 7px;
-            }
-
-            QPushButton#saveButton:hover {
-                background-color: #21854E;
-            }
-
-            QPushButton#signoutButton {
-                background-color: white;
-                color: #FF2525;
-                font-weight: bold;
-                border: none;
-                border-radius: 7px;
-            }
-
-            QPushButton#signoutButton:hover {
-                background-color: #FFE8E8;
-            }
-
-            QMessageBox {
-                background-color: white;
-            }
-        """)
+        self.setStyleSheet(load_stylesheet("pages/settings.qss"))
 
 
 # Run the Settings page independently for testing.

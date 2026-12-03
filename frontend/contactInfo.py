@@ -25,6 +25,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
+
 
 class FollowUpDialog(QDialog):
     """Small UI-only dialog used by the Schedule Follow-up button."""
@@ -83,54 +88,7 @@ class FollowUpDialog(QDialog):
         layout.addSpacing(8)
         layout.addLayout(button_row)
 
-        self.setStyleSheet("""
-            QDialog {
-                background-color: #F7F9FA;
-                font-family: Arial;
-                color: #111111;
-            }
-
-            QLabel#dialogHeading {
-                font-size: 22px;
-                font-weight: bold;
-            }
-
-            QLabel#dialogLabel {
-                font-size: 13px;
-                font-weight: bold;
-            }
-
-            QDateEdit,
-            QPlainTextEdit {
-                background-color: white;
-                border: 1px solid #CBD5DB;
-                border-radius: 6px;
-                padding: 8px;
-                font-size: 13px;
-            }
-
-            QPushButton {
-                border-radius: 5px;
-                padding: 9px 15px;
-                font-weight: bold;
-            }
-
-            QPushButton#dialogCancelButton {
-                background-color: white;
-                color: #334155;
-                border: 1px solid #CBD5DB;
-            }
-
-            QPushButton#dialogSaveButton {
-                background-color: #157A08;
-                color: white;
-                border: 1px solid #157A08;
-            }
-
-            QPushButton#dialogSaveButton:hover {
-                background-color: #116506;
-            }
-        """)
+        self.setStyleSheet(load_stylesheet("dialogs/follow_up_dialog.qss"))
 
     def save_follow_up(self):
         self.follow_up_saved.emit(
@@ -476,157 +434,7 @@ class ContactInfoWindow(QWidget):
         self.outreach_note.setText(note or "Scheduled follow-up")
 
     def apply_styles(self):
-        self.setStyleSheet("""
-            QWidget {
-                font-family: Arial;
-                color: #111111;
-            }
-
-            ContactInfoWindow {
-                background-color: #F7F7F7;
-            }
-
-            QFrame#sidebar {
-                background-color: #3C497F;
-            }
-
-            QLabel#logo {
-                color: white;
-                font-size: 28px;
-                padding: 2px 10px 12px 10px;
-            }
-
-            QPushButton#navButton {
-                background-color: transparent;
-                color: white;
-                border: none;
-                border-radius: 4px;
-                padding: 11px 10px;
-                text-align: center;
-                font-size: 15px;
-            }
-
-            QPushButton#navButton:hover {
-                background-color: #4B598F;
-            }
-
-            QPushButton#navButton:checked {
-                background-color: #226F5C;
-                font-weight: bold;
-            }
-
-            QFrame#content {
-                background-color: #E8EDF0;
-            }
-
-            QLabel#heading {
-                font-size: 28px;
-                font-weight: bold;
-            }
-
-            QLabel#subtitle {
-                color: #666666;
-                font-size: 12px;
-            }
-
-            QFrame#contactCard,
-            QFrame#infoCard,
-            QFrame#placeholderCard {
-                background-color: #FFFBFB;
-                border: none;
-                border-radius: 12px;
-            }
-
-            QLabel#avatar {
-                background-color: #EDF7ED;
-                color: #0B6508;
-                border-radius: 36px;
-                font-size: 29px;
-                font-weight: bold;
-            }
-
-            QLabel#cardName {
-                font-size: 18px;
-                font-weight: bold;
-            }
-
-            QLabel#contactDetail,
-            QLabel#cardText,
-            QLabel#centeredCardText {
-                color: #666666;
-                font-size: 12px;
-            }
-
-            QLabel#tagsHeading {
-                color: #666666;
-                font-size: 11px;
-            }
-
-            QLabel#tag {
-                color: #0B6508;
-                font-size: 11px;
-                font-weight: bold;
-            }
-
-            QPushButton#scheduleButton {
-                background-color: #157A08;
-                color: white;
-                border: none;
-                border-radius: 7px;
-                padding: 13px 12px;
-                font-size: 11px;
-                font-weight: bold;
-            }
-
-            QPushButton#scheduleButton:hover {
-                background-color: #116506;
-            }
-
-            QPushButton#scheduleButton:pressed {
-                background-color: #0B4F05;
-            }
-
-            QPushButton#tabButton {
-                background-color: transparent;
-                color: #0D5C16;
-                border: none;
-                border-bottom: 2px solid transparent;
-                padding: 8px 7px;
-                font-size: 12px;
-                font-weight: bold;
-            }
-
-            QPushButton#tabButton:hover {
-                color: #118221;
-            }
-
-            QPushButton#tabButton:checked {
-                border-bottom: 2px solid #157A08;
-                color: #157A08;
-            }
-
-            QLabel#sectionHeading {
-                font-size: 16px;
-                font-weight: bold;
-            }
-
-            QLabel#historyTitle {
-                font-size: 12px;
-                font-weight: bold;
-            }
-
-            QLabel#outreachDate {
-                color: #087A0B;
-                font-size: 18px;
-                font-weight: bold;
-            }
-
-            QLabel#placeholderText {
-                color: #58656D;
-                font-size: 14px;
-            }
-
-        """)
+        self.setStyleSheet(load_stylesheet("pages/contact_info.qss"))
 
 
 if __name__ == "__main__":

@@ -36,6 +36,9 @@ Run the desktop application:
 
 python main.py
 
+Frontend styles are kept as QSS files in `frontend/resources/styles`, Load them with
+`frontend.style_loader.load_stylesheet`; 
+
 Run the backend:
 
 python -m uvicorn backend.main:app --reload
@@ -58,5 +61,4 @@ order is not guaranteed.
 
 Twilio manages SMS opt-in/out/help responses. Application control-word
 handling must match the sender's Twilio configuration.
-Never commit .env.
 Never commit .env.
