@@ -1,0 +1,14 @@
+
+            QPushButton#minimizedNotification {
+                color: white;
+                background-color: #3c467e;
+                border: 1px solid #303963;
+                border-radius: 4px;
+                padding: 0 12px;
+                text-align: left;
+                font-weight: 600;
+            }
+            QPushButton#minimizedNotification:hover {
+                background-color: #4a558f;
+            }
+            

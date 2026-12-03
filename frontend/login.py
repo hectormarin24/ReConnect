@@ -1,9 +1,11 @@
-import sys
+#=========================
+import hmac
+import os
+#=========================
 import httpx
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QApplication,
     QWidget,
     QFrame,
     QLabel,
@@ -14,15 +16,20 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
 
-class LoginWindow(QWidget):
+
+class LoginWidget(QWidget):
+    create_account_requested = Signal()
+    login_succeeded = Signal()
+
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("ReConnect")
         self.setObjectName("loginWindow")
-        self.resize(1920, 1080)
-        self.setMinimumSize(1050, 700)
 
         # Main layout: branding on the left, login on the right.
         main_layout = QHBoxLayout(self)
@@ -169,6 +176,10 @@ class LoginWindow(QWidget):
         email = self.email_input.text().strip()
         password = self.password_input.text()
 
+      #================================================================ 
+        if self._try_local_login_bypass(password):
+            return
+#================================================================
         if not email or not password:
             self.status.setText(
                 "Please enter your email and password."
@@ -189,6 +200,7 @@ class LoginWindow(QWidget):
                 self.status.setText(
                     "Login successful."
                 )
+                self.login_succeeded.emit()
             elif response.status_code == 401:
                 self.status.setText(
                     "Invalid email or password."
@@ -203,134 +215,26 @@ class LoginWindow(QWidget):
                 "Unable to connect to the backend."
             )
 
+    # ============================================================================
+    # Temporary development-only bypass. Remove segments quoted in this before release.
+    def _try_local_login_bypass(self, password):
+        if os.environ.get("RECONNECT_ENV") != "development":
+            return False
+
+        bypass_code = os.environ.get("RECONNECT_LOCAL_LOGIN_BYPASS_CODE")
+        if not bypass_code or not hmac.compare_digest(password, bypass_code):
+            return False
+
+        self.status.setText("Local development access granted.")
+        self.login_succeeded.emit()
+        return True
+    # ============================================================================
+
     def forgot_password(self):
         self.status.setText("Password reset is not connected yet.")
 
     def create_account(self):
-        self.status.setText("Account creation is not connected yet.")
+        self.create_account_requested.emit()
 
     def apply_styles(self):
-        self.setStyleSheet("""
-            QWidget {
-                font-family: Arial;
-                color: #111111;
-            }
-
-            QFrame#branding {
-                background-color: #3C457B;
-            }
-
-            QFrame#branding QLabel {
-                color: white;
-                background-color: transparent;
-            }
-
-            QLabel#brandTitle {
-                font-size: 42px;
-                font-weight: bold;
-            }
-
-            QLabel#tagline {
-                font-size: 18px;
-                font-weight: bold;
-            }
-
-            QLabel#organization {
-                font-size: 18px;
-                font-weight: bold;
-            }
-
-            QFrame#rightPanel {
-                background-color: #CECECE;
-            }
-
-            QFrame#loginCard {
-                background-color: white;
-                border-radius: 32px;
-            }
-
-            QLabel#heading {
-                font-size: 36px;
-                font-weight: bold;
-            }
-
-            QLabel#subtitle {
-                font-size: 17px;
-                color: #444444;
-            }
-
-            QLabel#fieldLabel {
-                font-size: 18px;
-                font-weight: bold;
-            }
-
-            QLineEdit {
-                background-color: #D9D9D9;
-                border: 2px solid transparent;
-                border-radius: 10px;
-                padding: 0 12px;
-                font-size: 17px;
-                selection-background-color: #3C457B;
-                selection-color: white;
-            }
-
-            QLineEdit:focus {
-                border: 2px solid #3C457B;
-            }
-
-            QCheckBox {
-                font-size: 12px;
-                spacing: 6px;
-            }
-
-            QPushButton#signInButton {
-                background-color: #193D20;
-                color: white;
-                border: none;
-                border-radius: 10px;
-                font-size: 17px;
-                font-weight: bold;
-            }
-
-            QPushButton#signInButton:hover {
-                background-color: #285630;
-            }
-
-            QPushButton#signInButton:pressed {
-                background-color: #102B16;
-            }
-
-            QPushButton#forgotButton,
-            QPushButton#createButton {
-                background-color: transparent;
-                border: none;
-                padding: 6px;
-                font-size: 12px;
-            }
-
-            QPushButton#forgotButton {
-                color: #193D20;
-                font-weight: bold;
-            }
-
-            QPushButton#forgotButton:hover,
-            QPushButton#createButton:hover {
-                text-decoration: underline;
-            }
-
-            QPushButton:focus {
-                border: 1px solid #3C457B;
-            }
-
-            QLabel#status {
-                font-size: 12px;
-                color: #555555;
-            }
-        """)
-
-
-if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    window = LoginWindow()
-    window.show()
-    sys.exit(app.exec())
+        self.setStyleSheet(load_stylesheet("pages/login.qss"))

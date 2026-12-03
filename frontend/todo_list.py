@@ -7,7 +7,7 @@ closing the application resets the sample data.
 
 import sys
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -23,6 +23,11 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
 
 
 SAMPLE_TASKS = [
@@ -135,76 +140,7 @@ class AddTaskDialog(QDialog):
         self.due_input.returnPressed.connect(self.validate_and_accept)
         self.title_input.setFocus()
 
-        self.setStyleSheet("""
-            QDialog {
-                background-color: #FFFFFF;
-                color: #111111;
-                font-family: Arial;
-            }
-
-            QLabel#dialogHeading {
-                font-size: 25px;
-                font-weight: bold;
-            }
-
-            QLabel#dialogSubtitle {
-                color: #666666;
-                font-size: 13px;
-            }
-
-            QLabel#fieldLabel {
-                font-size: 13px;
-                font-weight: bold;
-            }
-
-            QLabel#validationMessage {
-                color: #B42318;
-                font-size: 12px;
-            }
-
-            QLineEdit,
-            QComboBox {
-                background-color: #FFFFFF;
-                border: 1px solid #A8A8A8;
-                border-radius: 3px;
-                min-height: 39px;
-                padding: 0 10px;
-                font-size: 13px;
-            }
-
-            QLineEdit:focus,
-            QComboBox:focus {
-                border: 2px solid #247A63;
-            }
-
-            QPushButton {
-                border-radius: 3px;
-                min-width: 90px;
-                min-height: 38px;
-                padding: 0 14px;
-                font-weight: bold;
-            }
-
-            QPushButton#cancelButton {
-                background-color: #FFFFFF;
-                color: #111111;
-                border: 1px solid #A8A8A8;
-            }
-
-            QPushButton#cancelButton:hover {
-                background-color: #F0F0F0;
-            }
-
-            QPushButton#confirmButton {
-                background-color: #087A43;
-                color: #FFFFFF;
-                border: 1px solid #087A43;
-            }
-
-            QPushButton#confirmButton:hover {
-                background-color: #066637;
-            }
-        """)
+        self.setStyleSheet(load_stylesheet("dialogs/add_task_dialog.qss"))
 
     def validate_and_accept(self):
         if not self.title_input.text().strip():
@@ -234,35 +170,19 @@ class AddTaskDialog(QDialog):
         }
 
 
-class TodoListWindow(QWidget):
+class TodoListWidget(QWidget):
     """Interactive, UI-only implementation of the Figma To-Do screens."""
-
-    navigation_requested = Signal(str)
-
-    NAVIGATION_ITEMS = [
-        "Dashboard",
-        "Contacts",
-        "Cases",
-        "Calendar",
-        "To-Do",
-        "Notifications",
-        "Admin",
-        "Settings",
-    ]
 
     FILTERS = ["Today", "Upcoming", "Completed"]
 
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("My To-Do List | ReConnect")
-        self.resize(1250, 720)
-        self.setMinimumSize(1000, 620)
+        self.setObjectName("todoListPage")
 
         self.tasks = [task.copy() for task in SAMPLE_TASKS]
         self.next_task_id = max(task["id"] for task in self.tasks) + 1
         self.selected_filter = None
-        self.nav_buttons = {}
         self.filter_buttons = {}
 
         self.build_ui()
@@ -274,46 +194,7 @@ class TodoListWindow(QWidget):
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
-        main_layout.addWidget(self.create_sidebar())
         main_layout.addWidget(self.create_content(), 1)
-
-    def create_sidebar(self):
-        sidebar = QFrame()
-        sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(230)
-
-        sidebar_layout = QVBoxLayout(sidebar)
-        sidebar_layout.setContentsMargins(0, 0, 0, 24)
-        sidebar_layout.setSpacing(0)
-
-        brand = QFrame()
-        brand.setObjectName("brand")
-        brand.setFixedHeight(78)
-
-        brand_layout = QVBoxLayout(brand)
-        brand_layout.setContentsMargins(30, 0, 20, 0)
-
-        logo = QLabel("ReConnect")
-        logo.setObjectName("logo")
-        brand_layout.addWidget(logo, alignment=Qt.AlignmentFlag.AlignVCenter)
-
-        sidebar_layout.addWidget(brand)
-        sidebar_layout.addSpacing(12)
-
-        for item in self.NAVIGATION_ITEMS:
-            button = QPushButton(item)
-            button.setObjectName("navButton")
-            button.setCheckable(True)
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
-            button.clicked.connect(
-                lambda checked=False, name=item: self.select_navigation(name)
-            )
-            self.nav_buttons[item] = button
-            sidebar_layout.addWidget(button)
-
-        self.nav_buttons["To-Do"].setChecked(True)
-        sidebar_layout.addStretch()
-        return sidebar
 
     def create_content(self):
         content = QFrame()
@@ -391,12 +272,6 @@ class TodoListWindow(QWidget):
         self.task_scroll.setWidget(self.task_container)
         layout.addWidget(self.task_scroll, 1)
         return content
-
-    def select_navigation(self, item):
-        for name, button in self.nav_buttons.items():
-            button.setChecked(name == item)
-
-        self.navigation_requested.emit(item)
 
     def select_filter(self, filter_name):
         # Clicking the selected filter again returns to the blank Figma state.
@@ -510,182 +385,12 @@ class TodoListWindow(QWidget):
         self.render_tasks()
 
     def apply_styles(self):
-        self.setStyleSheet("""
-            QWidget {
-                color: #111111;
-                font-family: Arial;
-            }
-
-            TodoListWindow {
-                background-color: #FFFFFF;
-            }
-
-            QFrame#sidebar {
-                background-color: #3F4F87;
-            }
-
-            QFrame#brand {
-                background-color: #111B55;
-                border-bottom-left-radius: 12px;
-                border-bottom-right-radius: 12px;
-            }
-
-            QLabel#logo {
-                color: #FFFFFF;
-                font-size: 28px;
-                font-weight: bold;
-            }
-
-            QPushButton#navButton {
-                background-color: transparent;
-                color: #FFFFFF;
-                border: none;
-                border-radius: 6px;
-                min-height: 47px;
-                margin: 2px 12px;
-                padding-left: 18px;
-                text-align: left;
-                font-size: 17px;
-            }
-
-            QPushButton#navButton:hover {
-                background-color: #50629A;
-            }
-
-            QPushButton#navButton:checked {
-                background-color: #5E73AB;
-                border-bottom: 4px solid #27386C;
-            }
-
-            QFrame#content,
-            QWidget#taskContainer {
-                background-color: #FFFFFF;
-            }
-
-            QLabel#heading {
-                font-size: 24px;
-                font-weight: bold;
-            }
-
-            QLabel#subtitle {
-                color: #666666;
-                font-size: 13px;
-            }
-
-            QPushButton#addTaskButton {
-                background-color: #087A43;
-                color: #FFFFFF;
-                border: none;
-                border-radius: 4px;
-                min-width: 130px;
-                min-height: 42px;
-                padding: 0 14px;
-                font-size: 14px;
-                font-weight: bold;
-            }
-
-            QPushButton#addTaskButton:hover {
-                background-color: #066637;
-            }
-
-            QPushButton#addTaskButton:pressed {
-                background-color: #054F2B;
-            }
-
-            QPushButton#filterButton {
-                background-color: #FFFFFF;
-                color: #080808;
-                border: 1px solid #9A9A9A;
-                border-radius: 0;
-                font-size: 26px;
-                font-weight: bold;
-            }
-
-            QPushButton#filterButton:hover {
-                background-color: #F2F7F5;
-                border: 1px solid #247A63;
-            }
-
-            QPushButton#filterButton:checked {
-                background-color: #247A63;
-                color: #FFFFFF;
-                border: 1px solid #247A63;
-            }
-
-            QScrollArea#taskScroll {
-                background-color: #FFFFFF;
-                border: none;
-            }
-
-            QScrollBar:vertical {
-                background-color: #F2F2F2;
-                width: 10px;
-                margin: 0;
-            }
-
-            QScrollBar::handle:vertical {
-                background-color: #B4B4B4;
-                border-radius: 5px;
-                min-height: 30px;
-            }
-
-            QScrollBar::add-line:vertical,
-            QScrollBar::sub-line:vertical {
-                height: 0;
-            }
-
-            QFrame#taskCard {
-                background-color: #FFFFFF;
-                border: 1px solid #C8C8C8;
-                border-bottom: 2px solid #AFAFAF;
-            }
-
-            QCheckBox#taskCheckbox {
-                spacing: 0;
-            }
-
-            QCheckBox#taskCheckbox::indicator {
-                width: 34px;
-                height: 34px;
-                background-color: #FFFFFF;
-                border: 1px solid #777777;
-            }
-
-            QCheckBox#taskCheckbox::indicator:hover {
-                border: 2px solid #247A63;
-            }
-
-            QCheckBox#taskCheckbox::indicator:checked {
-                background-color: #247A63;
-                border: 1px solid #247A63;
-            }
-
-            QLabel#taskTitle,
-            QLabel#completedTaskTitle {
-                font-size: 14px;
-                font-weight: bold;
-            }
-
-            QLabel#completedTaskTitle {
-                color: #6B7280;
-                text-decoration: line-through;
-            }
-
-            QLabel#taskDue {
-                color: #222222;
-                font-size: 13px;
-            }
-
-            QLabel#taskStatus {
-                color: #00822B;
-                font-size: 13px;
-                font-weight: bold;
-            }
-        """)
+        self.setStyleSheet(load_stylesheet("pages/todo_list.qss"))
 
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    window = TodoListWindow()
+    window = TodoListWidget()
+    window.resize(1250, 720)
     window.show()
     sys.exit(app.exec())

@@ -1,0 +1,23 @@
+
+QDialog#eventDialog {
+    background: white;
+    border: 1px solid #888;
+}
+QLineEdit, QDateEdit, QComboBox, QTextEdit {
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    padding: 5px;
+}
+QPushButton {
+    padding: 6px 12px;
+    border: 1px solid #aaa;
+    background: white;
+}
+QPushButton#calendarPrimary {
+    color: white;
+    background: #20745f;
+    border: 1px solid #195946;
+    font-weight: 600;
+}
+QPushButton#calendarPrimary:hover { background: #195e4e; }

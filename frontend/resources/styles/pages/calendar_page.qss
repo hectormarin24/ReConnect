@@ -1,0 +1,22 @@
+
+QLabel#calendarTitle {
+    font-size: 26px;
+    font-weight: 700;
+}
+QPushButton#calendarPrimary {
+    background-color: #20745f;
+    color: white;
+    border: 1px solid #195946;
+    border-radius: 3px;
+    padding: 8px 14px;
+    font-weight: 600;
+}
+QPushButton#calendarPrimary:hover { background-color: #195e4e; }
+QLabel#calendarMonth {
+    font-size: 19px;
+    font-weight: 600;
+}
+QTableWidget#calendarGrid {
+    gridline-color: #e8e8e8;
+    selection-background-color: #e6edf9;
+}
