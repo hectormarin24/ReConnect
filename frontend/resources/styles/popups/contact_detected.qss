@@ -1,0 +1,43 @@
+
+            QWidget#notificationOverlay {
+                background-color: rgba(20, 28, 40, 105);
+            }
+            QFrame#popupCard {
+                background-color: white;
+                border: 1px solid #888888;
+                border-radius: 8px;
+            }
+            QLabel#popupTitle {
+                font-size: 19px;
+                font-weight: 700;
+            }
+            QLabel#contactName {
+                color: #167045;
+                font-size: 15px;
+                font-weight: 600;
+            }
+            QLabel#contactDetails {
+                color: #777777;
+                font-size: 11px;
+            }
+            QPushButton {
+                min-height: 34px;
+                padding: 0 12px;
+                border: 1px solid #bbbbbb;
+                background-color: white;
+            }
+            QPushButton#openContact {
+                color: white;
+                background-color: #167045;
+                border: none;
+                font-weight: 600;
+            }
+            QPushButton#minimizeNotification {
+                min-width: 64px;
+                max-width: 80px;
+                min-height: 30px;
+                max-height: 30px;
+                padding: 0 6px;
+                font-weight: 700;
+            }
+            

@@ -1,0 +1,135 @@
+
+            QWidget {
+                color: #111111;
+                font-family: Arial;
+            }
+
+            QWidget#todoListPage {
+                background-color: #FFFFFF;
+            }
+
+            QFrame#content,
+            QWidget#taskContainer {
+                background-color: #FFFFFF;
+            }
+
+            QLabel#heading {
+                font-size: 24px;
+                font-weight: bold;
+            }
+
+            QLabel#subtitle {
+                color: #666666;
+                font-size: 13px;
+            }
+
+            QPushButton#addTaskButton {
+                background-color: #087A43;
+                color: #FFFFFF;
+                border: none;
+                border-radius: 4px;
+                min-width: 130px;
+                min-height: 42px;
+                padding: 0 14px;
+                font-size: 14px;
+                font-weight: bold;
+            }
+
+            QPushButton#addTaskButton:hover {
+                background-color: #066637;
+            }
+
+            QPushButton#addTaskButton:pressed {
+                background-color: #054F2B;
+            }
+
+            QPushButton#filterButton {
+                background-color: #FFFFFF;
+                color: #080808;
+                border: 1px solid #9A9A9A;
+                border-radius: 0;
+                font-size: 26px;
+                font-weight: bold;
+            }
+
+            QPushButton#filterButton:hover {
+                background-color: #F2F7F5;
+                border: 1px solid #247A63;
+            }
+
+            QPushButton#filterButton:checked {
+                background-color: #247A63;
+                color: #FFFFFF;
+                border: 1px solid #247A63;
+            }
+
+            QScrollArea#taskScroll {
+                background-color: #FFFFFF;
+                border: none;
+            }
+
+            QScrollBar:vertical {
+                background-color: #F2F2F2;
+                width: 10px;
+                margin: 0;
+            }
+
+            QScrollBar::handle:vertical {
+                background-color: #B4B4B4;
+                border-radius: 5px;
+                min-height: 30px;
+            }
+
+            QScrollBar::add-line:vertical,
+            QScrollBar::sub-line:vertical {
+                height: 0;
+            }
+
+            QFrame#taskCard {
+                background-color: #FFFFFF;
+                border: 1px solid #C8C8C8;
+                border-bottom: 2px solid #AFAFAF;
+            }
+
+            QCheckBox#taskCheckbox {
+                spacing: 0;
+            }
+
+            QCheckBox#taskCheckbox::indicator {
+                width: 34px;
+                height: 34px;
+                background-color: #FFFFFF;
+                border: 1px solid #777777;
+            }
+
+            QCheckBox#taskCheckbox::indicator:hover {
+                border: 2px solid #247A63;
+            }
+
+            QCheckBox#taskCheckbox::indicator:checked {
+                background-color: #247A63;
+                border: 1px solid #247A63;
+            }
+
+            QLabel#taskTitle,
+            QLabel#completedTaskTitle {
+                font-size: 14px;
+                font-weight: bold;
+            }
+
+            QLabel#completedTaskTitle {
+                color: #6B7280;
+                text-decoration: line-through;
+            }
+
+            QLabel#taskDue {
+                color: #222222;
+                font-size: 13px;
+            }
+
+            QLabel#taskStatus {
+                color: #00822B;
+                font-size: 13px;
+                font-weight: bold;
+            }
+        
