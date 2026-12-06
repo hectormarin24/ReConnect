@@ -7,53 +7,17 @@ from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QButtonGroup, QComboBox, QDateEdit,
     QDialog, QDialogButtonBox, QFormLayout, QFrame, QGraphicsDropShadowEffect,
-    QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMainWindow, QMessageBox,
-    QPushButton, QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout,
-    QWidget,
+    QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMessageBox, QPushButton,
+    QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
 
-STYLE = """
-QWidget { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; color: #202020; }
-QMainWindow, QDialog { background: #f8f8f8; }
-QFrame#sidebar { background: #3c467d; }
-QLabel#brand {
-    background: #101746; color: white; font-size: 27px; font-weight: 700;
-    border-bottom: 5px solid #2b3464; border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
-}
-QPushButton#nav {
-    background: transparent; color: white; border: none; border-radius: 5px;
-    text-align: left; padding-left: 16px; font-size: 18px;
-}
-QPushButton#nav:hover { background: #48568e; }
-QPushButton#nav:checked { background: #586aa1; }
-QLabel#title { font-size: 36px; font-weight: 750; color: black; }
-QPushButton#filter {
-    background: white; border: 1px solid #a2a2a2; border-radius: 0px;
-    font-size: 26px; font-weight: 700;
-}
-QPushButton#filter:hover { background: #f0f2f8; }
-QPushButton#filter:checked { border-bottom: 3px solid #586aa1; }
-QFrame#caseCard { background: #f8f8f8; border: 1px solid #777; border-radius: 11px; }
-QTableWidget { background: #f8f8f8; border: none; outline: none; gridline-color: transparent; }
-QTableWidget::item { background: white; border: none; padding: 6px; }
-QTableWidget::item:selected { background: #e4e9f5; color: #18234b; }
-QHeaderView { background: white; }
-QHeaderView::section { background: white; border: none; padding: 8px; font-weight: 400; }
-QPushButton#primary {
-    color: white; background: #20745f; border: 1px solid #195946;
-    border-radius: 5px; padding: 9px 20px; font-size: 22px; font-weight: 650;
-}
-QPushButton#primary:hover { background: #195e4e; }
-QPushButton#primary:pressed { background: #154d40; }
-QLineEdit, QComboBox, QDateEdit {
-    background: white; border: 1px solid #bbb; border-radius: 4px;
-    padding: 7px; min-height: 24px;
-}
-QDialogButtonBox QPushButton { padding: 7px 18px; }
-QLabel#hint { color: #626777; }
-"""
+
+STYLE = load_stylesheet("pages/cases_dashboard.qss")
 
 
 class CaseStore:
@@ -181,57 +145,19 @@ def add_shadow(widget):
     widget.setGraphicsEffect(shadow)
 
 
-class ReConnectWindow(QMainWindow):
+class CasesPage(QWidget):
     def __init__(self, store):
         super().__init__()
         self.store = store
         self.current_filter = None
-        self.setWindowTitle("ReConnect — Cases")
-        self.resize(1010, 570)
-        self.setMinimumSize(960, 570)
-        root = QWidget()
-        self.setCentralWidget(root)
-        shell = QHBoxLayout(root)
-        shell.setContentsMargins(0, 0, 0, 0)
-        shell.setSpacing(0)
-        self.stack = QStackedWidget()
-        self.nav_group = QButtonGroup(self)
-        self.nav_group.setExclusive(True)
+        self.setObjectName("casesPage")
+        self.setMinimumSize(680, 500)
+        self.setStyleSheet(STYLE)
 
-        sidebar = QFrame()
-        sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(186)
-        nav_layout = QVBoxLayout(sidebar)
-        nav_layout.setContentsMargins(8, 0, 20, 20)
-        nav_layout.setSpacing(5)
-        brand = QLabel("ReConnect")
-        brand.setObjectName("brand")
-        brand.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        brand.setFixedHeight(74)
-        # Full-width logo above the inset navigation buttons.
-        nav_layout.setContentsMargins(0, 0, 0, 20)
-        nav_layout.addWidget(brand)
-        for name in ["Dashboard", "Contacts", "Cases", "Calendar", "To-Do", "Notifications", "Admin", "Settings"]:
-            button = QPushButton(name)
-            button.setObjectName("nav")
-            button.setCheckable(True)
-            button.setFixedHeight(41)
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
-            self.nav_group.addButton(button)
-            row = QHBoxLayout()
-            row.setContentsMargins(8, 0, 20, 0)
-            row.addWidget(button)
-            nav_layout.addLayout(row)
-            page = self.build_cases_page() if name == "Cases" else self.build_placeholder(name)
-            index = self.stack.addWidget(page)
-            button.clicked.connect(lambda checked=False, i=index, title=name: self.navigate(i, title))
-            if name == "Cases":
-                button.setChecked(True)
-                cases_index = index
-        nav_layout.addStretch()
-        shell.addWidget(sidebar)
-        shell.addWidget(self.stack, 1)
-        self.stack.setCurrentIndex(cases_index)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.build_cases_page())
+
         self.refresh_cases()
 
     def build_cases_page(self):
@@ -300,23 +226,6 @@ class ReConnectWindow(QMainWindow):
         layout.addWidget(self.new_button, 0, Qt.AlignmentFlag.AlignRight)
         return page
 
-    def build_placeholder(self, name):
-        page = QWidget()
-        layout = QVBoxLayout(page)
-        layout.setContentsMargins(26, 28, 26, 28)
-        title = QLabel(name)
-        title.setObjectName("title")
-        layout.addWidget(title)
-        hint = QLabel(f"The {name} page is ready for your content.")
-        hint.setObjectName("hint")
-        layout.addWidget(hint)
-        layout.addStretch()
-        return page
-
-    def navigate(self, index, title):
-        self.stack.setCurrentIndex(index)
-        self.setWindowTitle(f"ReConnect — {title}")
-
     def filter_cases(self, status):
         self.current_filter = status
         self.refresh_cases()
@@ -377,7 +286,8 @@ def main():
     except (OSError, sqlite3.Error) as error:
         QMessageBox.critical(None, "Could not open cases", str(error))
         return 1
-    window = ReConnectWindow(store)
+    window = CasesPage(store)
+    window.resize(1010, 570)
     window.show()
     try:
         return app.exec()

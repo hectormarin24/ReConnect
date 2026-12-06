@@ -1,6 +1,6 @@
 import sys
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QApplication,
     QWidget,
@@ -15,14 +15,19 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QColor
 
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
 
-class SettingsWindow(QWidget):
+
+class SettingsWidget(QWidget):
+    sign_out_requested = Signal()
+
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("Settings | ReConnect")
-        self.resize(1250, 700)
-        self.setMinimumSize(1000, 650)
+        self.setMinimumSize(700, 500)
 
         # Default settings for the frontend prototype.
         self.saved_interval = "30 Days"
@@ -31,12 +36,8 @@ class SettingsWindow(QWidget):
         self.apply_styles()
 
     def build_ui(self):
-        # Main horizontal layout
-        main_layout = QHBoxLayout(self)
+        main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(0, 0, 0, 0)
-        main_layout.setSpacing(0)
-
-        main_layout.addWidget(self.build_sidebar())
 
         # Main content area
         content = QFrame()
@@ -187,54 +188,6 @@ class SettingsWindow(QWidget):
         main_layout.addWidget(content, 1)
 
     # ----------------------------------
-    # Sidebar
-    # ----------------------------------
-    def build_sidebar(self):
-        sidebar = QFrame()
-        sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(230)
-
-        sidebar_layout = QVBoxLayout(sidebar)
-        sidebar_layout.setContentsMargins(15, 0, 15, 20)
-        sidebar_layout.setSpacing(12)
-
-        logo = QLabel("ReConnect")
-        logo.setObjectName("logo")
-        logo.setAlignment(Qt.AlignCenter)
-        logo.setFixedHeight(85)
-
-        sidebar_layout.addWidget(logo)
-
-        navigation_items = [
-            "Dashboard",
-            "Contacts",
-            "Cases",
-            "Calendar",
-            "To-Do",
-            "Notifications",
-            "Admin",
-            "Settings",
-        ]
-
-        for item in navigation_items:
-            label = QLabel(item)
-
-            label.setObjectName(
-                "activeNav" if item == "Settings" else "navItem"
-            )
-
-            label.setAlignment(
-                Qt.AlignLeft | Qt.AlignVCenter
-            )
-
-            label.setFixedHeight(45)
-            sidebar_layout.addWidget(label)
-
-        sidebar_layout.addStretch()
-
-        return sidebar
-
-    # ----------------------------------
     # Connected service cards
     # ----------------------------------
     def create_service_card(self, service_name, connected):
@@ -318,9 +271,7 @@ class SettingsWindow(QWidget):
         )
 
         if response == QMessageBox.Yes:
-            # Close the standalone frontend prototype.
-            # Authentication integration will be handled later.
-            self.close()
+            self.sign_out_requested.emit()
 
     # ----------------------------------
     # Card shadow effect
@@ -336,149 +287,13 @@ class SettingsWindow(QWidget):
     # Application styling
     # ----------------------------------
     def apply_styles(self):
-        self.setStyleSheet("""
-            QWidget {
-                font-family: "Segoe UI";
-                font-size: 14px;
-                color: #111111;
-            }
-
-            QFrame#sidebar {
-                background-color: #3C457B;
-            }
-
-            QLabel#logo {
-                background-color: #101743;
-                color: white;
-                font-size: 30px;
-                font-weight: bold;
-                border-bottom-left-radius: 12px;
-                border-bottom-right-radius: 12px;
-            }
-
-            QLabel#navItem {
-                color: white;
-                font-size: 20px;
-                padding-left: 15px;
-            }
-
-            QLabel#activeNav {
-                background-color: #56679B;
-                color: white;
-                font-size: 20px;
-                padding-left: 15px;
-                border-radius: 6px;
-            }
-
-            QFrame#content {
-                background-color: #E5EAED;
-            }
-
-            QLabel#heading {
-                font-size: 32px;
-                font-weight: bold;
-            }
-
-            QLabel#sectionHeading {
-                font-size: 21px;
-                font-weight: bold;
-            }
-
-            QFrame#settingsCard {
-                background-color: #FFFFFF;
-                border: 2px solid #D6D6D6;
-                border-radius: 12px;
-            }
-
-            QLabel#profileName {
-                font-size: 20px;
-                font-weight: bold;
-            }
-
-            QLabel#profileDetails {
-                font-size: 13px;
-                color: #444444;
-            }
-
-            QLabel#serviceName {
-                font-size: 15px;
-                font-weight: bold;
-            }
-
-            QComboBox#intervalDropdown {
-                background-color: white;
-                border: 2px solid #D6D6D6;
-                border-radius: 6px;
-                padding-left: 15px;
-                padding-right: 10px;
-            }
-
-            QComboBox QAbstractItemView {
-                background-color: white;
-                color: #111111;
-                selection-background-color: #56679B;
-                selection-color: white;
-            }
-
-            QPushButton#connectedButton {
-                background-color: transparent;
-                color: #146B3A;
-                font-weight: bold;
-                border: none;
-                padding: 8px;
-            }
-
-            QPushButton#connectButton {
-                background-color: transparent;
-                color: #444BD8;
-                font-weight: bold;
-                border: none;
-                padding: 8px;
-            }
-
-            QPushButton#connectButton:hover {
-                background-color: #EDF0FF;
-                border-radius: 6px;
-            }
-
-            QPushButton#connectedButton:hover {
-                background-color: #E7F4EB;
-                border-radius: 6px;
-            }
-
-            QPushButton#saveButton {
-                background-color: #17663C;
-                color: white;
-                font-weight: bold;
-                border: none;
-                border-radius: 7px;
-            }
-
-            QPushButton#saveButton:hover {
-                background-color: #21854E;
-            }
-
-            QPushButton#signoutButton {
-                background-color: white;
-                color: #FF2525;
-                font-weight: bold;
-                border: none;
-                border-radius: 7px;
-            }
-
-            QPushButton#signoutButton:hover {
-                background-color: #FFE8E8;
-            }
-
-            QMessageBox {
-                background-color: white;
-            }
-        """)
+        self.setStyleSheet(load_stylesheet("pages/settings.qss"))
 
 
 # Run the Settings page independently for testing.
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    window = SettingsWindow()
+    window = SettingsWidget()
+    window.resize(1250, 700)
     window.show()
     sys.exit(app.exec())

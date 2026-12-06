@@ -1,0 +1,7 @@
+QLabel#eventPill {
+    background-color: #e8f1ee;
+    color: #205c4e;
+    border-radius: 5px;
+    padding: 3px 5px;
+    font-size: 11px;
+}

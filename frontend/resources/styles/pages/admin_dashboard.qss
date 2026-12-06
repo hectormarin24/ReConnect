@@ -1,0 +1,150 @@
+
+QWidget {
+    background-color: white;
+    color: #111111;
+    font-family: "Segoe UI";
+    font-size: 13px;
+}
+
+QFrame#sidebar {
+    background-color: #3c467e;
+    border: none;
+}
+
+QWidget#navContainer {
+    background: transparent;
+}
+
+QFrame#brandHeader {
+    background-color: #101943;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+QLabel#brand {
+    background: transparent;
+    color: white;
+    font-weight: 700;
+}
+
+QPushButton#navButton {
+    background: transparent;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0;
+    text-align: left;
+    padding-left: 10px;
+}
+
+QPushButton#navButton:hover {
+    background-color: #4a558f;
+    border-bottom: 2px solid #34447d;
+}
+
+QPushButton#navButton:checked {
+    background-color: #6074b0;
+    border-bottom: 3px solid #34447d;
+}
+
+QPushButton#navButton:pressed {
+    background-color: #303a70;
+}
+
+QPushButton#navButton:focus {
+    border: 1px solid #b7bee6;
+}
+
+QPushButton#calendarPrimary {
+    background-color: #20745f;
+    color: white;
+    border: 1px solid #195946;
+    border-radius: 3px;
+    padding: 8px 14px;
+    font-weight: 600;
+}
+
+QPushButton#calendarPrimary:hover {
+    background-color: #195e4e;
+}
+
+QLabel#calendarMonth {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+QTableWidget#calendarGrid {
+    gridline-color: #e8e8e8;
+    selection-background-color: #e6edf9;
+}
+
+QLabel#pageTitle {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+QLabel#sectionTitle {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+QFrame#card, QFrame#approvalsPanel {
+    background-color: white;
+    border: 1px solid #eeeeee;
+}
+
+QLabel#cardTitle {
+    font-size: 16px;
+}
+
+QLabel#cardValue {
+    color: #00852c;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+QLabel#tableHeader {
+    font-size: 11px;
+}
+
+QLabel#tableCell {
+    font-size: 11px;
+}
+
+QLabel#userName {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+QPushButton#approveButton {
+    background-color: #008900;
+    color: white;
+    border: 1px solid #dddddd;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+QPushButton#approveButton:hover {
+    background-color: #007000;
+}
+
+QPushButton#rejectButton {
+    background-color: white;
+    color: #d50000;
+    border: 1px solid #e4e4e4;
+    font-size: 16px;
+}
+
+QPushButton#rejectButton:hover {
+    background-color: #fff0f0;
+}
+
+QPushButton#approveButton:focus,
+QPushButton#rejectButton:focus {
+    border: 2px solid #3c467e;
+}
+
+QLabel#feedback {
+    color: #596174;
+    font-size: 12px;
+}

@@ -1,0 +1,144 @@
+
+            QWidget {
+                font-family: Arial;
+                color: #111111;
+                background-color: transparent;
+            }
+
+            QFrame#sidebar {
+                background-color: #3C457B;
+            }
+
+            QLabel#logo {
+                color: white;
+                font-size: 32px;
+            }
+
+            QLabel#navItem {
+                color: white;
+                font-size: 21px;
+                padding: 10px;
+            }
+
+            QLabel#activeNav {
+                color: white;
+                background-color: #16805D;
+                font-size: 21px;
+                font-weight: bold;
+                border-radius: 3px;
+                padding: 10px;
+            }
+
+            QFrame#content {
+                background-color: #E7ECEF;
+            }
+
+            QLabel#heading {
+                color: #111111;
+                font-size: 32px;
+                font-weight: bold;
+            }
+
+            QLabel#subtitle {
+                color: #64748B;
+                font-size: 12px;
+                font-weight: bold;
+            }
+
+            QLineEdit#searchInput {
+                background-color: white;
+                border: 1px solid #D7DEE2;
+                border-radius: 4px;
+                padding: 8px 12px;
+                min-height: 25px;
+                font-size: 13px;
+            }
+
+            QLineEdit#searchInput:focus {
+                border: 2px solid #226F5C;
+            }
+
+            QPushButton#addButton {
+                background-color: #226F5C;
+                color: white;
+                border: none;
+                border-radius: 3px;
+                padding: 10px 16px;
+                font-weight: bold;
+            }
+
+            QPushButton#addButton:hover {
+                background-color: #185542;
+            }
+
+            QPushButton#importButton {
+                background-color: white;
+                color: #226F5C;
+                border: 1px solid #226F5C;
+                border-radius: 3px;
+                padding: 9px 14px;
+                font-weight: bold;
+            }
+
+            QPushButton#importButton:hover {
+                background-color: #E8F3EF;
+            }
+
+            QPushButton#filterButton {
+                background-color: white;
+                color: #226F5C;
+                border: 1px solid #D5DFE3;
+                border-radius: 4px;
+                padding: 9px 16px;
+                font-weight: bold;
+                min-width: 45px;
+            }
+
+            QPushButton#filterButton:hover {
+                background-color: #E8F3EF;
+            }
+
+            QPushButton#filterButton:checked {
+                background-color: #226F5C;
+                color: white;
+                border: 1px solid #226F5C;
+            }
+
+            QFrame#tableContainer {
+                background-color: white;
+                border-radius: 5px;
+            }
+
+            QTableWidget#contactsTable {
+                background-color: white;
+                alternate-background-color: white;
+                border: none;
+                gridline-color: transparent;
+                font-size: 12px;
+            }
+
+            QTableWidget#contactsTable::item {
+                padding-left: 10px;
+                border: none;
+            }
+
+            QTableWidget#contactsTable::item:selected {
+                background-color: #E8F3EF;
+                color: #111111;
+            }
+
+            QHeaderView::section {
+                background-color: white;
+                color: #64748B;
+                border: none;
+                padding: 12px;
+                font-size: 11px;
+                font-weight: bold;
+            }
+
+            QLabel#emptyMessage {
+                color: #64748B;
+                font-size: 15px;
+                padding: 30px;
+            }
+        

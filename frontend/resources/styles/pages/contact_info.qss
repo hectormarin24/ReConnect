@@ -1,0 +1,151 @@
+
+            QWidget {
+                font-family: Arial;
+                color: #111111;
+            }
+
+            ContactInfoWindow {
+                background-color: #F7F7F7;
+            }
+
+            QFrame#sidebar {
+                background-color: #3C497F;
+            }
+
+            QLabel#logo {
+                color: white;
+                font-size: 28px;
+                padding: 2px 10px 12px 10px;
+            }
+
+            QPushButton#navButton {
+                background-color: transparent;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                padding: 11px 10px;
+                text-align: center;
+                font-size: 15px;
+            }
+
+            QPushButton#navButton:hover {
+                background-color: #4B598F;
+            }
+
+            QPushButton#navButton:checked {
+                background-color: #226F5C;
+                font-weight: bold;
+            }
+
+            QFrame#content {
+                background-color: #E8EDF0;
+            }
+
+            QLabel#heading {
+                font-size: 28px;
+                font-weight: bold;
+            }
+
+            QLabel#subtitle {
+                color: #666666;
+                font-size: 12px;
+            }
+
+            QFrame#contactCard,
+            QFrame#infoCard,
+            QFrame#placeholderCard {
+                background-color: #FFFBFB;
+                border: none;
+                border-radius: 12px;
+            }
+
+            QLabel#avatar {
+                background-color: #EDF7ED;
+                color: #0B6508;
+                border-radius: 36px;
+                font-size: 29px;
+                font-weight: bold;
+            }
+
+            QLabel#cardName {
+                font-size: 18px;
+                font-weight: bold;
+            }
+
+            QLabel#contactDetail,
+            QLabel#cardText,
+            QLabel#centeredCardText {
+                color: #666666;
+                font-size: 12px;
+            }
+
+            QLabel#tagsHeading {
+                color: #666666;
+                font-size: 11px;
+            }
+
+            QLabel#tag {
+                color: #0B6508;
+                font-size: 11px;
+                font-weight: bold;
+            }
+
+            QPushButton#scheduleButton {
+                background-color: #157A08;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                padding: 13px 12px;
+                font-size: 11px;
+                font-weight: bold;
+            }
+
+            QPushButton#scheduleButton:hover {
+                background-color: #116506;
+            }
+
+            QPushButton#scheduleButton:pressed {
+                background-color: #0B4F05;
+            }
+
+            QPushButton#tabButton {
+                background-color: transparent;
+                color: #0D5C16;
+                border: none;
+                border-bottom: 2px solid transparent;
+                padding: 8px 7px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+
+            QPushButton#tabButton:hover {
+                color: #118221;
+            }
+
+            QPushButton#tabButton:checked {
+                border-bottom: 2px solid #157A08;
+                color: #157A08;
+            }
+
+            QLabel#sectionHeading {
+                font-size: 16px;
+                font-weight: bold;
+            }
+
+            QLabel#historyTitle {
+                font-size: 12px;
+                font-weight: bold;
+            }
+
+            QLabel#outreachDate {
+                color: #087A0B;
+                font-size: 18px;
+                font-weight: bold;
+            }
+
+            QLabel#placeholderText {
+                color: #58656D;
+                font-size: 14px;
+            }
+
+        

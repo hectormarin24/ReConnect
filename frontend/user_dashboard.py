@@ -17,137 +17,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
 
-STYLESHEET = """
-QWidget {
-    background-color: #e8eef1;
-    color: #111111;
-    font-family: "Segoe UI";
-    font-size: 13px;
-}
 
-QLabel {
-    background: transparent;
-}
-
-QFrame#sidebar {
-    background-color: #3c467e;
-    border: none;
-}
-
-QWidget#navContainer {
-    background: transparent;
-}
-
-QLabel#brand {
-    color: white;
-}
-
-QPushButton#navButton {
-    background: transparent;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    padding: 0;
-}
-
-QPushButton#navButton:hover {
-    background-color: #4a558f;
-}
-
-QPushButton#navButton:checked {
-    background-color: #6074b0;
-}
-
-QPushButton#navButton:pressed {
-    background-color: #303a70;
-}
-
-QPushButton#navButton:focus {
-    border: 1px solid #b7bee6;
-}
-
-QLabel#pageTitle {
-    font-size: 26px;
-    font-weight: 700;
-}
-
-QLabel#sectionTitle {
-    font-size: 22px;
-    font-weight: 700;
-}
-
-QFrame#statCard, QFrame#panel {
-    background-color: #fdf8f7;
-    border: none;
-    border-radius: 10px;
-}
-
-QFrame#statCard QLabel, QFrame#panel QLabel, QFrame#panel QWidget {
-    background: transparent;
-}
-
-QLabel#statTitle {
-    color: #444444;
-    font-size: 16px;
-}
-
-QLabel#statValue {
-    font-size: 30px;
-}
-
-QLabel#tableHeader {
-    color: #444444;
-    font-size: 15px;
-}
-
-QLabel#contactName {
-    font-size: 11px;
-    font-weight: 700;
-}
-
-QLabel#tableCell {
-    color: #555555;
-    font-size: 11px;
-}
-
-QPushButton#openButton {
-    background-color: #137a00;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-QPushButton#openButton:hover {
-    background-color: #0e6200;
-}
-
-QPushButton#openButton:pressed {
-    background-color: #0a4d00;
-}
-
-QPushButton#openButton:focus {
-    border: 2px solid #3c467e;
-}
-
-QLabel#meetingTime {
-    color: #0b5d1e;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-QLabel#meetingTitle {
-    font-size: 12px;
-    font-weight: 700;
-}
-
-QLabel#activity {
-    color: #555555;
-    font-size: 12px;
-}
-"""
+STYLESHEET = load_stylesheet("pages/user_dashboard.qss")
 
 
 # Demo data. Replace with real data from your backend.
@@ -225,6 +101,7 @@ class DashboardPage(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.setStyleSheet(STYLESHEET)
 
         self.outreach = list(OUTREACH)
         self.meetings = list(MEETINGS)

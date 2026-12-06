@@ -11,6 +11,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+if __package__ and __package__.startswith("frontend."):
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
+
 
 @dataclass(frozen=True)
 class ContactNotification:
@@ -38,49 +43,7 @@ class ContactDetectedPopup(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
 
         self.setStyleSheet(
-            """
-            QWidget#notificationOverlay {
-                background-color: rgba(20, 28, 40, 105);
-            }
-            QFrame#popupCard {
-                background-color: white;
-                border: 1px solid #888888;
-                border-radius: 8px;
-            }
-            QLabel#popupTitle {
-                font-size: 19px;
-                font-weight: 700;
-            }
-            QLabel#contactName {
-                color: #167045;
-                font-size: 15px;
-                font-weight: 600;
-            }
-            QLabel#contactDetails {
-                color: #777777;
-                font-size: 11px;
-            }
-            QPushButton {
-                min-height: 34px;
-                padding: 0 12px;
-                border: 1px solid #bbbbbb;
-                background-color: white;
-            }
-            QPushButton#openContact {
-                color: white;
-                background-color: #167045;
-                border: none;
-                font-weight: 600;
-            }
-            QPushButton#minimizeNotification {
-                min-width: 64px;
-                max-width: 80px;
-                min-height: 30px;
-                max-height: 30px;
-                padding: 0 6px;
-                font-weight: 700;
-            }
-            """
+            load_stylesheet("popups/contact_detected.qss")
         )
 
         overlay_layout = QVBoxLayout(self)
@@ -193,19 +156,6 @@ class MinimizedContactNotification(QPushButton):
             )
         )
         self.setStyleSheet(
-            """
-            QPushButton#minimizedNotification {
-                color: white;
-                background-color: #3c467e;
-                border: 1px solid #303963;
-                border-radius: 4px;
-                padding: 0 12px;
-                text-align: left;
-                font-weight: 600;
-            }
-            QPushButton#minimizedNotification:hover {
-                background-color: #4a558f;
-            }
-            """
+            load_stylesheet("popups/minimized_contact_notification.qss")
         )
         self.clicked.connect(self.restore_requested.emit)

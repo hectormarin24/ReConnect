@@ -1,0 +1,48 @@
+
+            QDialog {
+                background-color: #F7F9FA;
+                font-family: Arial;
+                color: #111111;
+            }
+
+            QLabel#dialogHeading {
+                font-size: 22px;
+                font-weight: bold;
+            }
+
+            QLabel#dialogLabel {
+                font-size: 13px;
+                font-weight: bold;
+            }
+
+            QDateEdit,
+            QPlainTextEdit {
+                background-color: white;
+                border: 1px solid #CBD5DB;
+                border-radius: 6px;
+                padding: 8px;
+                font-size: 13px;
+            }
+
+            QPushButton {
+                border-radius: 5px;
+                padding: 9px 15px;
+                font-weight: bold;
+            }
+
+            QPushButton#dialogCancelButton {
+                background-color: white;
+                color: #334155;
+                border: 1px solid #CBD5DB;
+            }
+
+            QPushButton#dialogSaveButton {
+                background-color: #157A08;
+                color: white;
+                border: 1px solid #157A08;
+            }
+
+            QPushButton#dialogSaveButton:hover {
+                background-color: #116506;
+            }
+        

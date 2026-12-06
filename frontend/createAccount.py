@@ -1,10 +1,8 @@
 
-import sys
 import httpx
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
-    QApplication,
     QWidget,
     QFrame,
     QLabel,
@@ -15,15 +13,19 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
 
-class CreateAccountWindow(QWidget):
+
+class CreateAccountWidget(QWidget):
+    sign_in_requested = Signal()
+
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("Create Account | ReConnect")
         self.setObjectName("createAccountWindow")
-        self.resize(1920, 1080)
-        self.setMinimumSize(1050, 700)
 
         # Main layout: branding on the left, account creation on the right.
         main_layout = QHBoxLayout(self)
@@ -246,129 +248,7 @@ class CreateAccountWindow(QWidget):
             )
 
     def sign_in(self):
-        self.status.setText("Sign-in navigation is not connected yet.")
+        self.sign_in_requested.emit()
 
     def apply_styles(self):
-        self.setStyleSheet("""
-            QWidget {
-                font-family: Arial;
-                color: #111111;
-            }
-
-            QFrame#branding {
-                background-color: #3C457B;
-            }
-
-            QFrame#branding QLabel {
-                color: white;
-                background-color: transparent;
-            }
-
-            QLabel#brandTitle {
-                font-size: 42px;
-                font-weight: bold;
-            }
-
-            QLabel#tagline {
-                font-size: 18px;
-                font-weight: bold;
-            }
-
-            QLabel#organization {
-                font-size: 18px;
-                font-weight: bold;
-            }
-
-            QFrame#rightPanel {
-                background-color: #CECECE;
-            }
-
-            QFrame#loginCard {
-                background-color: white;
-                border-radius: 32px;
-            }
-
-            QLabel#heading {
-                font-size: 32px;
-                font-weight: bold;
-            }
-
-            QLabel#subtitle {
-                font-size: 15px;
-                color: #444444;
-            }
-
-            QLabel#fieldLabel {
-                font-size: 15px;
-                font-weight: bold;
-            }
-
-            QLineEdit {
-                background-color: #D9D9D9;
-                border: 2px solid transparent;
-                border-radius: 10px;
-                padding: 0 12px;
-                font-size: 14px;
-                selection-background-color: #3C457B;
-                selection-color: white;
-            }
-
-            QLineEdit:focus {
-                border: 2px solid #3C457B;
-            }
-
-            QCheckBox {
-                font-size: 11px;
-                spacing: 6px;
-            }
-
-            QPushButton#signInButton {
-                background-color: #193D20;
-                color: white;
-                border: none;
-                border-radius: 10px;
-                font-size: 15px;
-                font-weight: bold;
-            }
-
-            QPushButton#signInButton:hover {
-                background-color: #285630;
-            }
-
-            QPushButton#signInButton:pressed {
-                background-color: #102B16;
-            }
-
-            QPushButton#forgotButton,
-            QPushButton#createButton {
-                background-color: transparent;
-                border: none;
-                padding: 6px;
-                font-size: 12px;
-            }
-
-            QPushButton#createButton {
-                color: #193D20;
-                font-weight: bold;
-            }
-
-            QPushButton#createButton:hover {
-                text-decoration: underline;
-            }
-
-            QPushButton:focus {
-                border: 1px solid #3C457B;
-            }
-
-            QLabel#status {
-                font-size: 12px;
-                color: #555555;
-            }
-        """)
-
-
-if __name__ == "__main__":
-    app = QApplication(sys.argv)
-    window = CreateAccountWindow()
-    window.show()
-    sys.exit(app.exec())
+        self.setStyleSheet(load_stylesheet("pages/create_account.qss"))

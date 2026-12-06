@@ -16,6 +16,11 @@ from PySide6.QtWidgets import (
     QPlainTextEdit
     )
 
+if __package__:
+    from frontend.style_loader import load_stylesheet
+else:
+    from style_loader import load_stylesheet
+
 class createContactWindow(QWidget):
     def __init__(self):
         super().__init__()
@@ -193,115 +198,7 @@ class createContactWindow(QWidget):
             )
         
     def apply_styles(self):
-        self.setStyleSheet("""
-
-            QGridLayout {
-
-                spacing: 20px;
-            }
-
-            QWidget {
-                font-family: Arial;
-                color: #111111;
-            }
-
-            QFrame#branding {
-                background-color: #3C457B;
-            }
-
-            QFrame#branding QLabel {
-                color: white;
-                background-color: transparent;
-            }
-
-            QFrame#contactPanel {
-                background-color: #F5F5F5;
-            }
-
-            QLabel {
-                font-size: 12x;
-                font-weight: bold;
-                background-color: transparent;
-                padding-bottom: 5px;
-                padding-top: 10px;
-            }
-
-            QLabel#heading {
-                font-size: 32px;
-                font-weight: bold;
-                margin-bottom: 5px;
-            }
-
-            QLabel#subheading {
-                font-size: 16x;
-                font-weight: normal;
-                color: #444444;
-                margin-bottom: 10px;
-            }
-
-            QLineEdit {
-                background-color: #FFFFFF;
-                border: 2px solid transparent;
-                border-radius: 10px;
-                padding: 0 12px;
-                min-height: 38px;
-                font-size: 14px;
-                selection-background-color: #3C457B;
-                selection-color: white;
-                margin-bottom: 15px;
-            }
-            
-            QPlainTextEdit{
-                min-height: 80px;
-            }
-
-            QLineEdit:focus {
-                border: 2px solid #3C457B;
-            }
-
-            QPushButton {
-                margin-top: 15px;
-            }
-            QPushButton#saveContactButton {
-                background-color: #193D20;
-                color: white;
-                border: none;
-                border-radius: 10px;
-                min-height: 40px;
-                font-size: 15px;
-                font-weight: bold;
-            }
-
-            QPushButton#saveContactButton:hover {
-                background-color: #285630;
-            }
-
-            QPushButton#saveContactButton:pressed {
-                background-color: #102B16;
-            }
-
-            QPushButton#cancelButton {
-                background-color: transparent;
-                color: #111111;
-                border: 2px solid #CECECE;
-                border-radius: 10px;
-                min-height: 40px;
-                font-size: 15px;
-                font-weight: bold;
-            }
-
-            QPushButton#cancelButton:hover {
-                background-color: #EFEFEF;
-            }
-
-            QPushButton#cancelButton:pressed {
-                background-color: #D9D9D9;
-            }
-
-            QPushButton:focus {
-                border: 2px solid #3C457B;
-            }
-        """)
+        self.setStyleSheet(load_stylesheet("dialogs/create_contact.qss"))
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
