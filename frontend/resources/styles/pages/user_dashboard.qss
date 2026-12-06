@@ -91,8 +91,11 @@ QLabel#tableCell {
     font-size: 11px;
 }
 
+QFrame#panel QPushButton#openButton {
+    background-color: #137a00; 
+}
+
 QPushButton#openButton {
-    background-color: #137a00;
     color: white;
     border: none;
     border-radius: 6px;
@@ -100,11 +103,11 @@ QPushButton#openButton {
     font-weight: 700;
 }
 
-QPushButton#openButton:hover {
+QFrame#panel QPushButton#openButton:hover {
     background-color: #0e6200;
 }
 
-QPushButton#openButton:pressed {
+QFrame#panel QPushButton#openButton:pressed {
     background-color: #0a4d00;
 }
 

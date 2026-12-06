@@ -25,8 +25,10 @@ from PySide6.QtWidgets import (
 )
 
 if __package__:
+    from frontend.popups.dialog_title_bar import DialogTitleBar
     from frontend.style_loader import load_stylesheet
 else:
+    from popups.dialog_title_bar import DialogTitleBar
     from style_loader import load_stylesheet
 
 
@@ -68,15 +70,16 @@ class AddTaskDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Add Task | ReConnect")
+        self.setObjectName("taskDialog")
+        self.setWindowFlags(
+            Qt.WindowType.Dialog | Qt.WindowType.FramelessWindowHint
+        )
         self.setModal(True)
         self.setFixedWidth(440)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(28, 26, 28, 26)
+        layout.setContentsMargins(24, 20, 24, 22)
         layout.setSpacing(10)
-
-        heading = QLabel("Add Task")
-        heading.setObjectName("dialogHeading")
 
         subtitle = QLabel("Create a task for your To-Do list.")
         subtitle.setObjectName("dialogSubtitle")
@@ -121,7 +124,7 @@ class AddTaskDialog(QDialog):
         button_row.addWidget(cancel_button)
         button_row.addWidget(add_button)
 
-        layout.addWidget(heading)
+        layout.addWidget(DialogTitleBar("Add Task", self))
         layout.addWidget(subtitle)
         layout.addSpacing(10)
         layout.addWidget(title_label)
@@ -182,7 +185,7 @@ class TodoListWidget(QWidget):
 
         self.tasks = [task.copy() for task in SAMPLE_TASKS]
         self.next_task_id = max(task["id"] for task in self.tasks) + 1
-        self.selected_filter = None
+        self.selected_filter = "Today"
         self.filter_buttons = {}
 
         self.build_ui()
@@ -242,6 +245,7 @@ class TodoListWidget(QWidget):
             button = QPushButton(filter_name)
             button.setObjectName("filterButton")
             button.setCheckable(True)
+            button.setChecked(filter_name == self.selected_filter)
             button.setCursor(Qt.CursorShape.PointingHandCursor)
             button.setFixedSize(180, 58)
             button.clicked.connect(

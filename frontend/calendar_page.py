@@ -27,9 +27,15 @@ from PySide6.QtWidgets import (
 )
 
 if __package__:
-    from frontend.style_loader import load_stylesheet
+    from frontend.style_loader import (
+        apply_calendar_weekday_header_style,
+        load_stylesheet,
+    )
 else:
-    from style_loader import load_stylesheet
+    from style_loader import (
+        apply_calendar_weekday_header_style,
+        load_stylesheet,
+    )
 
 CALENDAR_STYLE = load_stylesheet("pages/calendar_page.qss")
 
@@ -199,6 +205,7 @@ class EventDialog(QDialog):
             event_date if event_date is not None else QDate.currentDate()
         )
         self.date.setCalendarPopup(True)
+        apply_calendar_weekday_header_style(self.date, EVENT_DIALOG_STYLE)
         self.date.setDisplayFormat("MMM d, yyyy")
         self.start_time = TimeInput("9:00 a.m.")
         self.end_time = TimeInput("3:00 p.m.")

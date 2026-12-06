@@ -11,7 +11,9 @@ QPushButton#calendarPrimary {
     padding: 8px 14px;
     font-weight: 600;
 }
-QPushButton#calendarPrimary:hover { background-color: #195e4e; }
+QPushButton#calendarPrimary:hover {
+    background-color: #195e4e; 
+}
 QLabel#calendarMonth {
     font-size: 19px;
     font-weight: 600;

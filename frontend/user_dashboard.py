@@ -265,7 +265,7 @@ class DashboardPage(QWidget):
 
         panel = QFrame()
         panel.setObjectName("panel")
-        panel.setMinimumHeight(220)
+        panel.setMinimumHeight(0)
         add_shadow(panel)
 
         panel_layout = QVBoxLayout(panel)
@@ -299,7 +299,6 @@ class DashboardPage(QWidget):
             block_layout.setSpacing(10)
             block_layout.addWidget(create_label(meeting["time"], "meetingTime"))
             title = create_label(meeting["title"], "meetingTitle")
-            title.setContentsMargins(-12, 0, 0, 0)
             block_layout.addWidget(title)
             self.meetings_layout.addWidget(block)
 

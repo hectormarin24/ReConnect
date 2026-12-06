@@ -12,9 +12,17 @@ from PySide6.QtWidgets import (
 )
 
 if __package__:
-    from frontend.style_loader import load_stylesheet
+    from frontend.popups.dialog_title_bar import DialogTitleBar
+    from frontend.style_loader import (
+        apply_calendar_weekday_header_style,
+        load_stylesheet,
+    )
 else:
-    from style_loader import load_stylesheet
+    from popups.dialog_title_bar import DialogTitleBar
+    from style_loader import (
+        apply_calendar_weekday_header_style,
+        load_stylesheet,
+    )
 
 
 STYLE = load_stylesheet("pages/cases_dashboard.qss")
@@ -91,15 +99,31 @@ class CaseDialog(QDialog):
     def __init__(self, parent=None, case=None):
         super().__init__(parent)
         self.setWindowTitle(f"Edit Case #{case['id']}" if case else "New Case")
+        self.setObjectName("caseDialog")
+        self.setWindowFlags(
+            Qt.WindowType.Dialog | Qt.WindowType.FramelessWindowHint
+        )
+        self.setModal(True)
         self.setMinimumWidth(410)
+        self.setStyleSheet(load_stylesheet("dialogs/case_dialog.qss"))
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(24, 24, 24, 24)
+        layout.setContentsMargins(24, 20, 24, 22)
+        layout.setSpacing(14)
+        layout.addWidget(
+            DialogTitleBar(
+                f"Edit Case #{case['id']}" if case else "New Case",
+                self,
+            )
+        )
         form = QFormLayout()
         form.setVerticalSpacing(16)
         self.contact = QLineEdit()
         self.contact.setPlaceholderText("Contact name")
         self.date = QDateEdit(QDate.currentDate())
         self.date.setCalendarPopup(True)
+        apply_calendar_weekday_header_style(
+            self.date, load_stylesheet("dialogs/case_dialog.qss")
+        )
         self.date.setDisplayFormat("MMM d, yyyy")
         self.kind = QComboBox()
         self.kind.addItems(["Phone", "In-person", "Email"])

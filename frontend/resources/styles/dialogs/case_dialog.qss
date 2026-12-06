@@ -1,0 +1,31 @@
+QDialog#caseDialog {
+    background: white;
+    color: #202020;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    border: 1px solid #888888;
+}
+QLabel {
+    color: #202020;
+}
+QLineEdit, QComboBox, QDateEdit {
+    background: white;
+    border: 1px solid #AAAAAA;
+    border-radius: 4px;
+    padding: 7px;
+    min-height: 24px;
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus {
+    border: 2px solid #20745F;
+}
+QPushButton {
+    padding: 7px 18px;
+    border: 1px solid #AAAAAA;
+    border-radius: 4px;
+    background: white;
+}
+QPushButton:hover {
+    background: #F0F2F8;
+}
+QWidget#calendarWeekdayHeaderColor {
+    background-color: #E9E7E3;
+}

@@ -9,6 +9,9 @@ QLineEdit, QDateEdit, QComboBox, QTextEdit {
     border-radius: 4px;
     padding: 5px;
 }
+QWidget#calendarWeekdayHeaderColor {
+    background-color: #E9E7E3;
+}
 QPushButton {
     padding: 6px 12px;
     border: 1px solid #aaa;
