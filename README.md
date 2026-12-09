@@ -5,7 +5,8 @@
 CSC 190 / CSC 191 Senior Project · Tarbiya Institute
 
 <!-- Replace with the team's actual logo before submission. -->
-<!-- ![ReConnect logo](docs/images/logo.png) -->
+![ReConnect logo](images/ReConnect_Logo.png)
+
 
 ## Project synopsis
 
@@ -38,10 +39,10 @@ The project scope includes the following features, with implementation and integ
 ## Application preview
 
 <!-- Add actual screenshots or approved prototypes to docs/images/ and uncomment the corresponding links. -->
-<!-- ![Login screen](docs/images/login.png) -->
-<!-- ![Dashboard](docs/images/dashboard.png) -->
-<!-- ![Contact management](docs/images/contacts.png) -->
-<!-- ![Case management](docs/images/cases.png) -->
+![Login screen](images/Login_page.png)
+![Dashboard](images/user_dashboard.png)
+![Contact management](images/contacts_page.png)
+![Case management](images/cases_dashboard.png)
 
 *CSC 190 application screenshots and team logo to be inserted before submission.*
 
