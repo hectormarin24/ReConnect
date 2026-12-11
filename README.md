@@ -60,10 +60,12 @@ The diagram illustrates the intended high-level architecture.
 
 ### Entity relationship diagram
 
-<!-- ![ReConnect ERD](docs/images/erd.png) -->
+The following diagram illustrates the ReConnect database
+schema, including administrative accounts, contacts,
+user sessions, SMS and email communication, and
+contact registration.
 
-*Insert the team's actual ERD, verified against the SQL schema in `database/`, before submission.*
-
+![ReConnect ERD](images/ERD.png)
 ## CSC 191 Development Timeline
 
 The CSC 191 development roadmap is based on our remaining user stories and story point estimates from the Jira backlog.
