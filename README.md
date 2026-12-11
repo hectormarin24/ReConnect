@@ -65,7 +65,7 @@ schema, including administrative accounts, contacts,
 user sessions, SMS and email communication, and
 contact registration.
 
-![ReConnect ERD](images/ERD.png)
+![ReConnect ERD](images/erd.png)
 ## CSC 191 Development Timeline
 
 The CSC 191 development roadmap is based on our remaining user stories and story point estimates from the Jira backlog.
