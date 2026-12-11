@@ -64,19 +64,27 @@ The diagram illustrates the intended high-level architecture.
 
 *Insert the team's actual ERD, verified against the SQL schema in `database/`, before submission.*
 
-## CSC 191 development timeline
+## CSC 191 Development Timeline
 
-The following is a proposed Spring 2027 roadmap based on the known project scope. Sprint estimates and Jira issue references must be reconciled with the team's actual backlog before submission. These are planning estimates, not confirmed Jira commitments.
+The following development roadmap is based on our Jira backlog, existing sprint assignments, and story point estimates. Remaining work from CSC 190 will carry over into CSC 191 as necessary.
 
-| Milestone | Target | Estimated duration | Expected deliverable |
-| --- | --- | --- | --- |
-| Authentication and administration | Weeks 1–2 | 2 weeks | Integrated login, account approval and access controls |
-| Dashboard and contacts | Weeks 3–5 | 3 weeks | Connected dashboard, contact profiles, search and management (dashboard: DT-7) |
-| Case management and follow-ups | Weeks 6–8 | 3 weeks | Persistent cases, interaction history and follow-up workflows |
-| Calendar and tasks | Weeks 9–10 | 2 weeks | Integrated scheduling and task management |
-| SMS integration | Weeks 11–12 | 2 weeks | Validated registration and messaging workflows |
-| System testing and refinement | Weeks 13–14 | 2 weeks | Integration testing, bug fixes and stakeholder feedback |
-| Deployment and handoff | Weeks 15–16 | 2 weeks | Release candidate, documentation and final demonstration |
+| Sprint | Key Milestones | Remaining Estimated Story Points |
+|---|---|---:|
+| Sprint 4 | Complete global sidebar, page navigation, calendar interface, and to-do list interface | 9 |
+| Sprint 5 | Complete account approval, administration, moderation logs, dashboard backend, and contact importing | 16 |
+| Sprint 6 | Implement contact search, filtering, contact card functionality, manual and automatic case creation, email and WhatsApp integration, and incoming message dashboard | 42.5 |
+| Sprint 7 | Implement calendar navigation, scheduled events, event details, and functionality testing | 10.5 |
+| Sprint 8 | Complete to-do list dashboard and task creation functionality | 2.5 |
+| Final Milestone (Proposed) | System integration testing, bug fixes, deployment, documentation, and client handoff | May 14th, 2027 |
+| **Total Estimated Remaining Work** | | **80.5** |
+
+### Timeline Notes
+
+- Completed work items are excluded from the remaining story point totals.
+- Work items without estimates are not included in the totals.
+- Sprint assignments and estimates are sourced from the team's Jira backlog.
+- The roadmap will be refined throughout CSC 191 based on development progress, team capacity, and client feedback.
+- Final testing, deployment, and client handoff will be scheduled during CSC 191.
 
 ## Developer instructions
 
