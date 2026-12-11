@@ -66,7 +66,7 @@ The diagram illustrates the intended high-level architecture.
 
 ## CSC 191 Development Timeline
 
-The CSC 191 development roadmap is based on the remaining user stories and story point estimates from the ReConnect Jira backlog. Development will continue from Sprint 5 through Sprint 8.
+The CSC 191 development roadmap is based on our remaining user stories and story point estimates from the Jira backlog.
 
 | Sprint | Key Milestones | Estimated Story Points |
 |---|---|---:|
