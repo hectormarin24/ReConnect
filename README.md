@@ -40,13 +40,10 @@ The project scope includes the following features, with implementation and integ
 
 ## Application preview
 
-<!-- Add actual screenshots or approved prototypes to docs/images/ and uncomment the corresponding links. -->
 ![Login screen](images/Login_page.png)
 ![Dashboard](images/user_dashboard.png)
 ![Contact management](images/contacts_page.png)
 ![Case management](images/cases_dashboard.png)
-
-*CSC 190 application screenshots and team logo to be inserted before submission.*
 
 ## System architecture
 
