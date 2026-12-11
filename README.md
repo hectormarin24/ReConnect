@@ -4,13 +4,12 @@
 
 CSC 190 / CSC 191 Senior Project · Tarbiya Institute
 
-<!-- Replace with the team's actual logo before submission. -->
 ![ReConnect logo](images/ReConnect_Logo.png)
 
 
 ## Project synopsis
 
-ReConnect is a nonprofit relationship management (PRM) desktop application designed for Tarbiya Institute. It aims to centralize contact information, communication, case management and follow-up activities so staff can maintain meaningful relationships with the communities they serve. Rather than relying on disconnected records and communication tools, ReConnect provides a shared workspace for organizing contacts and coordinating support. ReConnect centralizes communication through SMS and planned email integration, allowing staff to maintain relationships with community members without relying on separate communication platforms.
+ReConnect is a nonprofit relationship management (PRM) desktop application designed for Tarbiya Institute. It centralizes contact information, communication, case management, and follow-up activities so staff can maintain meaningful relationships with the communities they serve. Rather than relying on disconnected records and communication tools, ReConnect provides a shared workspace for organizing contacts, coordinating support, and communicating through integrated messaging services.
 
 ## Key features
 
@@ -25,6 +24,7 @@ The project scope includes the following features, with implementation and integ
 | Calendar and tasks | Coordinate upcoming activities and responsibilities. |
 | SMS communication | Allow staff to communicate directly with contacts through Twilio SMS messaging and support SMS-based contact registration. |
 | Email communication | Allow staff to send emails to contacts directly through ReConnect. Planned for CSC 191. |
+| WhatsApp communication | Enable staff to communicate with contacts through WhatsApp using Twilio. Planned for CSC 191. |
 
 
 ## Technology stack
@@ -180,6 +180,8 @@ The tests create and delete a temporary database. The configured MySQL user need
 ## Security and privacy
 
 ReConnect handles community contact information. Protect database credentials, restrict access to authorized users and avoid exposing personal information in screenshots or test data.
+
+Never commit `.env` files, database credentials, or API keys to the repository.
 
 ## Acknowledgments
 
