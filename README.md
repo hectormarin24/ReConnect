@@ -84,9 +84,10 @@ By the end of CSC 191, ReConnect aims to deliver:
 - Centralized contact and case management.
 - Integrated SMS, email, and WhatsApp communication.
 - Calendar and task management functionality.
+- Comprehensive testing and technical documentation.
 - A tested, deployment-ready application for Tarbiya Institute.
 
-The timeline may be adjusted based on development progress, team capacity, technical challenges, and client feedback.
+Development progress and sprint deliverables will be tracked through Jira throughout CSC 191.
 ## Developer instructions
 
 > CSC 191 placeholder: expand onboarding, contribution guidelines, coding standards and branching conventions. Existing local development instructions are retained below.
