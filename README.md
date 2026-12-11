@@ -90,7 +90,7 @@ By the end of CSC 191, ReConnect aims to deliver:
 Development progress and sprint deliverables will be tracked through Jira throughout CSC 191.
 ## Developer instructions
 
-> CSC 191 placeholder: expand onboarding, contribution guidelines, coding standards and branching conventions. Existing local development instructions are retained below.
+> CSC 191 placeholder
 
 ### Local setup
 
@@ -154,7 +154,7 @@ Twilio manages SMS opt-in/out/help responses. Application control-word handling 
 
 ## Testing
 
-> CSC 191 placeholder: document the complete test plan, unit tests, integration tests, acceptance criteria and test results.
+> CSC 191 placeholder
 
 Existing MySQL integration tests can be run with:
 
@@ -173,13 +173,11 @@ The tests create and delete a temporary database. The configured MySQL user need
 
 ## Deployment
 
-> CSC 191 placeholder: document production hosting, desktop application packaging, database provisioning, environment configuration, release procedures and maintenance.
+> CSC 191 placeholder
 
 ## Security and privacy
 
 ReConnect handles community contact information. Protect database credentials, restrict access to authorized users and avoid exposing personal information in screenshots or test data.
-
-**Never commit `.env` or real credentials to the repository.**
 
 ## Acknowledgments
 
