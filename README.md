@@ -66,26 +66,27 @@ The diagram illustrates the intended high-level architecture.
 
 ## CSC 191 Development Timeline
 
-The following development roadmap is based on our Jira backlog, existing sprint assignments, and story point estimates. Remaining work from CSC 190 will carry over into CSC 191 as necessary.
+The CSC 191 development roadmap is based on the remaining user stories and story point estimates from the ReConnect Jira backlog. Development will continue from Sprint 5 through Sprint 8.
 
-| Sprint | Key Milestones | Remaining Estimated Story Points |
+| Sprint | Key Milestones | Estimated Story Points |
 |---|---|---:|
-| Sprint 4 | Complete global sidebar, page navigation, calendar interface, and to-do list interface | 9 |
-| Sprint 5 | Complete account approval, administration, moderation logs, dashboard backend, and contact importing | 16 |
-| Sprint 6 | Implement contact search, filtering, contact card functionality, manual and automatic case creation, email and WhatsApp integration, and incoming message dashboard | 42.5 |
-| Sprint 7 | Implement calendar navigation, scheduled events, event details, and functionality testing | 10.5 |
-| Sprint 8 | Complete to-do list dashboard and task creation functionality | 2.5 |
-| Final Milestone (Proposed) | System integration testing, bug fixes, deployment, documentation, and client handoff | May 14th, 2027 |
-| **Total Estimated Remaining Work** | | **80.5** |
+| Sprint 5 | Complete remaining CSC 190 tasks, global navigation, account approval, administration, moderation logs, and general information dashboard. | 22 |
+| Sprint 6 | Complete contact importing, searching, filtering, contact card functionality, case dashboard, and case filtering. | 19.5 |
+| Sprint 7 | Implement manual and automatic case creation, email and WhatsApp integration, and incoming message dashboard. | 21.5 |
+| Sprint 8 | Complete calendar and to-do list functionality, conduct system testing, resolve bugs, prepare deployment, and finalize client handoff. | 17.5 |
+| **Total** | | **80.5** |
 
-### Timeline Notes
+### Expected Project Outcomes
 
-- Completed work items are excluded from the remaining story point totals.
-- Work items without estimates are not included in the totals.
-- Sprint assignments and estimates are sourced from the team's Jira backlog.
-- The roadmap will be refined throughout CSC 191 based on development progress, team capacity, and client feedback.
-- Final testing, deployment, and client handoff will be scheduled during CSC 191.
+By the end of CSC 191, ReConnect aims to deliver:
 
+- Secure authentication and administrative controls.
+- Centralized contact and case management.
+- Integrated SMS, email, and WhatsApp communication.
+- Calendar and task management functionality.
+- A tested, deployment-ready application for Tarbiya Institute.
+
+The timeline may be adjusted based on development progress, team capacity, technical challenges, and client feedback.
 ## Developer instructions
 
 > CSC 191 placeholder: expand onboarding, contribution guidelines, coding standards and branching conventions. Existing local development instructions are retained below.
